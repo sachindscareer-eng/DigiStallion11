@@ -44,6 +44,10 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+      - name: Check the FTP server answers
+        run: |
+          curl -sS -m 30 -v "ftp://${{ secrets.FTP_SERVER }}/" 2>&1 | grep -E "Connected|220|timed out|refused|Could not" || true
+
       - name: Upload out/ to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -54,3 +58,4 @@ jobs:
           port: 21
           local-dir: ./out/
           server-dir: ${{ secrets.FTP_DIR || './' }}
+          timeout: 120000
