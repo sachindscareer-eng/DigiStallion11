@@ -24,11 +24,15 @@ export function SiteHeader() {
   }, [open]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href);
+  // The home page opens on a black hero, so its header is black too (paper again while the mobile menu is open).
+  const dark = pathname === "/" && !open;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper">
+    <header
+      className={`sticky top-0 z-40 border-b transition-colors ${dark ? "border-white/10 bg-ink-black" : "border-rule bg-paper"}`}
+    >
       <Container className="flex h-[72px] items-center justify-between gap-6">
-        <Logo />
+        <Logo light={dark} />
 
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-0.5">
@@ -37,8 +41,10 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-medium transition-colors hover:bg-navy/5 ${
-                    isActive(item.href) ? "text-navy" : "text-ink/75"
+                  className={`whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-medium transition-colors ${
+                    dark
+                      ? "text-white/75 hover:bg-white/10 hover:text-white"
+                      : `hover:bg-navy/5 ${isActive(item.href) ? "text-navy" : "text-ink/75"}`
                   }`}
                 >
                   {item.label}
@@ -49,12 +55,16 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-4 xl:flex">
-          <Link href="/book-a-consultation/" className="whitespace-nowrap text-[0.95rem] font-semibold text-navy hover:underline">
+          <Link href="/book-a-consultation/" className={`whitespace-nowrap text-[0.95rem] font-semibold hover:underline ${dark ? "text-white" : "text-navy"}`}>
             Book a consultation
           </Link>
           <Link
             href="/free-audit/"
-            className="inline-flex min-h-11 items-center rounded-full bg-orange px-5 text-[0.95rem] font-semibold text-navy hover:bg-orange-600"
+            className={
+              dark
+                ? "inline-flex min-h-11 items-center border border-white px-5 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black"
+                : "inline-flex min-h-11 items-center rounded-full bg-orange px-5 text-[0.95rem] font-semibold text-navy hover:bg-orange-600"
+            }
           >
             Free audit
           </Link>
@@ -62,7 +72,9 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-full text-navy hover:bg-navy/5 xl:hidden"
+          className={`grid h-11 w-11 place-items-center rounded-full xl:hidden ${
+            dark ? "text-white hover:bg-white/10" : "text-navy hover:bg-navy/5"
+          }`}
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}

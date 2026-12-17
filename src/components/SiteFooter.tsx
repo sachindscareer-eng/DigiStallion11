@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { legalNav, site } from "@/content/site";
 import { liveServices } from "@/content/services";
 import { solutions } from "@/content/solutions";
@@ -9,9 +12,11 @@ import { CookieSettingsLink } from "./CookieConsent";
 export function SiteFooter() {
   const c = site.company;
   const year = new Date().getFullYear();
+  // The home page uses the black theme; other pages keep navy until they are redesigned.
+  const dark = usePathname() === "/";
 
   return (
-    <footer className="bg-navy text-white/75">
+    <footer className={`${dark ? "bg-ink-black" : "bg-navy"} text-white/75`}>
       <Container className="py-16">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
@@ -33,8 +38,8 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <FooterCol title="Services" links={liveServices.map((s) => ({ label: s.title, href: `/services/${s.slug}/` }))} />
-          <FooterCol title="Solutions" links={solutions.map((s) => ({ label: s.title, href: `/solutions/${s.slug}/` }))} />
+          <FooterCol title="Services" links={liveServices.map((s) => ({ label: s.title, href: `/services/${s.slug}/` }))} dark={dark} />
+          <FooterCol title="Solutions" links={solutions.map((s) => ({ label: s.title, href: `/solutions/${s.slug}/` }))} dark={dark} />
           <FooterCol
             title="Company"
             links={[
@@ -46,6 +51,7 @@ export function SiteFooter() {
               { label: "Request a Free Audit", href: "/free-audit/" },
               { label: "Book a Consultation", href: "/book-a-consultation/" },
             ]}
+            dark={dark}
           />
         </div>
 
@@ -80,10 +86,10 @@ export function SiteFooter() {
   );
 }
 
-function FooterCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+function FooterCol({ title, links, dark }: { title: string; links: { label: string; href: string }[]; dark: boolean }) {
   return (
     <div>
-      <h2 className="font-mono text-xs font-medium uppercase tracking-[0.14em] !text-orange">{title}</h2>
+      <h2 className={`font-mono text-xs font-medium uppercase tracking-[0.14em] ${dark ? "!text-white/45" : "!text-orange"}`}>{title}</h2>
       <ul className="mt-4 space-y-2.5 text-[0.95rem]">
         {links.map((l) => (
           <li key={l.href}>
