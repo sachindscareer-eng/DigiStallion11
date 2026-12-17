@@ -1,0 +1,56 @@
+# Build the static site and upload it to digistallion.uk on Hostinger over FTPS.
+# Runs on every push to main, or by hand from the Actions tab (Run workflow).
+#
+# Only digistallion.uk's own folder is touched: the FTP account in the secrets
+# should be one whose directory is digistallion.uk's public_html.
+# Files are uploaded or replaced; nothing on the server is deleted.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER    e.g. 217.65.150.215 (hPanel > digistallion.uk > Files > FTP Accounts)
+#   FTP_USERNAME  the FTP account's username
+#   FTP_PASSWORD  the FTP account's password
+#   FTP_DIR       optional, folder on the server relative to the FTP account's root;
+#                 leave unset when the account opens straight into public_html
+name: Deploy to digistallion.uk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-digistallion
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # "staging" keeps noindex on every page; switch to "production" only after go-live approval.
+      NEXT_PUBLIC_SITE_ENV: ${{ vars.NEXT_PUBLIC_SITE_ENV || 'staging' }}
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://digistallion.uk' }}
+      NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
+      NEXT_PUBLIC_GHL_BOOKING_URL: ${{ vars.NEXT_PUBLIC_GHL_BOOKING_URL }}
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Upload out/ to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./out/
+          server-dir: ${{ secrets.FTP_DIR || './' }}
