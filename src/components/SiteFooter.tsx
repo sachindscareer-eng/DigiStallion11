@@ -18,6 +18,8 @@ export function SiteFooter() {
   const dark = isPremiumPath(pathname);
   // The home page does not mention the sister company (owner's decision).
   const showSister = pathname !== "/";
+  // The home page spells it "e-commerce" (owner's choice); other pages keep "ecommerce" for now.
+  const fmt = (text: string) => (pathname === "/" ? text.replace(/\b([Ee])commerce/g, "$1-commerce") : text);
 
   return (
     <footer className={`${dark ? "bg-ink-black" : "bg-navy"} text-white/75`}>
@@ -26,7 +28,7 @@ export function SiteFooter() {
           <div>
             <Logo light />
             <p className="mt-4 max-w-xs text-[0.95rem]">
-              UK-based ecommerce growth and digital marketing support for online brands.
+              {fmt("UK-based ecommerce growth and digital marketing support for online brands.")}
             </p>
             {showSister && (
             <p className="mt-6 text-[0.95rem]">
@@ -44,8 +46,8 @@ export function SiteFooter() {
             )}
           </div>
 
-          <FooterCol title="Services" links={liveServices.map((s) => ({ label: s.title, href: `/services/${s.slug}/` }))} dark={dark} />
-          <FooterCol title="Solutions" links={solutions.map((s) => ({ label: s.title, href: `/solutions/${s.slug}/` }))} dark={dark} />
+          <FooterCol title="Services" links={liveServices.map((s) => ({ label: fmt(s.title), href: `/services/${s.slug}/` }))} dark={dark} />
+          <FooterCol title="Solutions" links={solutions.map((s) => ({ label: fmt(s.title), href: `/solutions/${s.slug}/` }))} dark={dark} />
           <FooterCol
             title="Company"
             links={[

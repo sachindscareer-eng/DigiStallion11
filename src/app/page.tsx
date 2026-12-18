@@ -21,10 +21,13 @@ import { models } from "@/content/models";
 import { liveServices } from "@/content/services";
 import { pageMeta } from "@/lib/seo";
 
+/** Home page spelling: "e-commerce" with a hyphen (owner's choice). Service names come from shared content, so they are changed only where shown here. */
+const hy = (text: string) => text.replace(/\b([Ee])commerce/g, "$1-commerce");
+
 export const metadata: Metadata = pageMeta({
-  title: "DigiStallion | Your Ecommerce Growth Partner",
+  title: "DigiStallion | Your E-commerce Growth Partner",
   description:
-    "UK-based ecommerce growth and digital marketing agency helping brands build, manage and grow their online businesses: performance marketing, websites, SEO, creative, retention and ecommerce operations.",
+    "UK-based e-commerce growth and digital marketing agency helping brands build, manage and grow their online businesses: performance marketing, websites, SEO, creative, retention and e-commerce operations.",
   path: "/",
 });
 
@@ -69,7 +72,7 @@ function Hero() {
                 <span className="absolute h-full w-full animate-ping rounded-full bg-pop-mint/60 motion-reduce:hidden" />
                 <span className="h-2 w-2 rounded-full bg-pop-mint" />
               </span>
-              UK-based ecommerce growth agency
+              UK-based e-commerce growth agency
             </span>
           </Reveal>
           <LineReveal
@@ -78,7 +81,9 @@ function Hero() {
             delay={150}
             className={`${serif} mt-8 text-[clamp(2.8rem,5.2vw,4.8rem)] leading-[1] tracking-[-0.035em] !text-white`}
             lines={[
-              "Your ecommerce",
+              <>
+                Your <span className="whitespace-nowrap">e-commerce</span>
+              </>,
               <span key="g" className="ds-gradient-text italic">
                 growth partner.
               </span>,
@@ -92,7 +97,7 @@ function Hero() {
           </Reveal>
           <Reveal delay={620}>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/65">
-              Performance marketing, technology, creative services and specialist ecommerce support for Shopify,
+              Performance marketing, technology, creative services and specialist e-commerce support for Shopify,
               WooCommerce and Amazon-led brands that are already trading.
             </p>
           </Reveal>
@@ -180,7 +185,7 @@ function HeroCollage() {
 /* ---------- Ribbon: the six service verticals ---------- */
 
 function Ribbon() {
-  const words = liveServices.map((s) => s.title);
+  const words = liveServices.map((s) => hy(s.title));
   const row = (hidden: boolean) => (
     <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {words.map((w) => (
@@ -212,11 +217,11 @@ function Statement() {
           <ScrollWords
             className={`${serif} mt-8 text-[clamp(1.9rem,3.4vw,3.1rem)] leading-[1.2] text-white`}
             accent={["without", "entire", "in-house", "team"]}
-            text="DigiStallion is a UK-based ecommerce growth and digital marketing agency. We give online brands flexible access to specialist marketing, creative, technical and ecommerce resources, without the cost and complexity of building an entire in-house team."
+            text="DigiStallion is a UK-based e-commerce growth and digital marketing agency. We give online brands flexible access to specialist marketing, creative, technical and e-commerce resources, without the cost and complexity of building an entire in-house team."
           />
         </div>
         <div className="flex justify-center">
-          <CircleBadge href="/free-audit/" text="Free ecommerce audit · Let's talk · " label="Request a free ecommerce audit" />
+          <CircleBadge href="/free-audit/" text="Free e-commerce audit · Let's talk · " label="Request a free e-commerce audit" />
         </div>
       </Container>
     </section>
@@ -234,12 +239,12 @@ function Trust() {
   ];
   const platforms = ["Shopify", "WooCommerce", "Google Ads", "Meta", "Amazon", "eBay", "Merchant Center", "Google Analytics 4"];
   const audience = [
-    "Established ecommerce brands",
+    "Established e-commerce brands",
     "Shopify and WooCommerce store owners",
     "Amazon brands going direct-to-consumer",
     "Multichannel retailers",
     "Manufacturers and wholesalers",
-    "Businesses outsourcing ecommerce",
+    "Businesses outsourcing e-commerce",
   ];
   const row = (items: string[], hidden: boolean) => (
     <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
@@ -323,7 +328,7 @@ function Problems() {
       problem: "Poor website conversion rates",
       fix: "Faster pages, clearer product pages and a simpler path to checkout.",
       href: "/services/ecommerce-websites/",
-      link: "Ecommerce Websites",
+      link: "E-commerce Websites",
       color: pop.mint,
     },
     {
@@ -351,14 +356,14 @@ function Problems() {
       problem: "Too many sales channels to manage",
       fix: "Your store, product feeds and Merchant Center kept in sync, with reporting across every channel.",
       href: "/services/ecommerce-operations/",
-      link: "Ecommerce Operations",
+      link: "E-commerce Operations",
       color: pop.blush,
     },
     {
       problem: "No technical expertise in-house",
       fix: "Shopify and WooCommerce development, tracking, feeds and Merchant Center handled for you.",
       href: "/services/ecommerce-websites/",
-      link: "Ecommerce Websites",
+      link: "E-commerce Websites",
       color: pop.mint,
     },
   ];
@@ -372,7 +377,7 @@ function Problems() {
             </Kicker>
             <LineReveal id="problems-title" className={`${display} mt-6 !text-white`} lines={["What's holding", <span key="b" className="italic text-pop-sun">your store back?</span>]} />
           </div>
-          <p className="max-w-sm text-white/55">The challenges we hear most from ecommerce brands, and how we deal with each one.</p>
+          <p className="max-w-sm text-white/55">The challenges we hear most from e-commerce brands, and how we deal with each one.</p>
         </div>
         <ol className="mt-14 border-t border-white/15">
           {problems.map((p, i) => (
@@ -456,12 +461,12 @@ function ServicesRail() {
                   </span>
                 </div>
                 <div className="relative z-10 flex flex-1 flex-col p-7">
-                  <h3 className={`${serif} text-[1.8rem] leading-tight !text-white`}>{s.title}</h3>
-                  <p className="mt-2 text-[0.95rem] text-white/65">{s.short}</p>
+                  <h3 className={`${serif} text-[1.8rem] leading-tight !text-white`}>{hy(s.title)}</h3>
+                  <p className="mt-2 text-[0.95rem] text-white/65">{hy(s.short)}</p>
                   <ul className="mt-4 flex flex-wrap gap-1.5">
                     {s.includes.slice(0, 3).map((x) => (
                       <li key={x.title} className="rounded-full border border-white/15 px-2.5 py-1 text-[0.72rem] text-white/70">
-                        {x.title}
+                        {hy(x.title)}
                       </li>
                     ))}
                   </ul>
@@ -496,7 +501,7 @@ function ServicesRail() {
   );
 }
 
-/* ---------- 5. Ecommerce growth ecosystem: one stage per card, stacking as you scroll ---------- */
+/* ---------- 5. E-commerce growth ecosystem: one stage per card, stacking as you scroll ---------- */
 
 function Ecosystem() {
   const stages: { title: string; text: string; icon: IconName; color: string; services: string[]; extra?: { label: string; href: string } }[] = [
@@ -549,7 +554,7 @@ function Ecosystem() {
     <section aria-labelledby="eco-title" className="rounded-[40px] bg-cream py-24 text-black sm:py-32">
       <Container className="grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <Kicker>Ecommerce growth ecosystem</Kicker>
+          <Kicker>E-commerce growth ecosystem</Kicker>
           <LineReveal id="eco-title" className={`${display} mt-6 !text-black`} lines={["Every stage of", <span key="m" className="italic">your store, connected.</span>]} />
           <p className="mt-6 max-w-sm text-black/65">
             Our services work together across the whole customer journey, from building the store to scaling the
@@ -584,7 +589,7 @@ function Ecosystem() {
                           href={`/services/${slug}/`}
                           className="inline-flex items-center gap-1.5 rounded-full bg-black px-4 py-2 text-[0.8rem] font-semibold text-white transition-colors hover:bg-white hover:text-black"
                         >
-                          {title(slug)}
+                          {hy(title(slug))}
                           <Icon name="arrow" className="h-3.5 w-3.5" />
                         </Link>
                       </li>
@@ -643,16 +648,16 @@ function WaysToWork() {
                       <span className={`${serif} text-5xl leading-none text-white/15`}>0{i + 1}</span>
                     </div>
                     <h3 className={`${serif} mt-8 text-[2.2rem] !text-white`}>{m.title}</h3>
-                    <p className="mt-3 text-white/70">{m.summary}</p>
+                    <p className="mt-3 text-white/70">{hy(m.summary)}</p>
                     <p className="mt-4 text-sm text-white/50">
                       <span className="font-semibold text-white/80">Suits: </span>
-                      {m.suits}
+                      {hy(m.suits)}
                     </p>
                     <ul className="mt-6 space-y-2 border-t border-white/10 pt-6">
                       {m.examples.slice(0, 4).map((ex) => (
                         <li key={ex} className="flex items-center gap-2.5 text-[0.9rem] text-white/80">
                           <Icon name="check" className="h-4 w-4 shrink-0" strokeWidth={2.5} />
-                          {ex}
+                          {hy(ex)}
                         </li>
                       ))}
                     </ul>
@@ -682,7 +687,7 @@ function WaysToWork() {
 function WhyUs() {
   const reasons: { title: string; text: string; icon: IconName; color: string }[] = [
     {
-      title: "Ecommerce-focused expertise",
+      title: "E-commerce-focused expertise",
       text: "We work only with online retail, so we talk about margins, feeds and checkouts, not just clicks.",
       icon: "store",
       color: pop.pink,
@@ -695,7 +700,7 @@ function WhyUs() {
     },
     {
       title: "Specialist delivery resources",
-      text: "Designers, developers, marketers and ecommerce assistants, without hiring each one yourself.",
+      text: "Designers, developers, marketers and e-commerce assistants, without hiring each one yourself.",
       icon: "users",
       color: pop.mint,
     },
@@ -706,7 +711,7 @@ function WhyUs() {
       color: pop.lilac,
     },
     {
-      title: "Marketing and ecommerce, together",
+      title: "Marketing and e-commerce, together",
       text: "Ads, SEO, email, creative and store operations planned as one, so they pull in the same direction.",
       icon: "cycle",
       color: pop.peach,
@@ -733,7 +738,7 @@ function WhyUs() {
           <Reveal>
             <p className="mt-6 max-w-xl text-white/65">
               A practical alternative to building an entire in-house team, with people who understand the whole
-              ecommerce ecosystem.
+              e-commerce ecosystem.
             </p>
           </Reveal>
         </div>
@@ -810,12 +815,12 @@ function Audit() {
       <Container className="grid gap-16 lg:grid-cols-2">
         <div>
           <Kicker light color={pop.mint}>
-            Free ecommerce audit
+            Free e-commerce audit
           </Kicker>
           <LineReveal id="audit-title" className={`${display} mt-6 !text-white`} lines={["See where your", <span key="l" className="ds-gradient-text italic">sales are leaking.</span>]} />
           <Reveal>
             <p className="mt-6 max-w-md text-white/65">
-              A written review of your store and marketing from an ecommerce specialist, with the changes we would make
+              A written review of your store and marketing from an e-commerce specialist, with the changes we would make
               first. No obligation.
             </p>
             <div className="relative mt-10 aspect-video overflow-hidden rounded-[28px]">
@@ -864,7 +869,7 @@ function FinalCta() {
         />
         <Reveal delay={300}>
           <p className="mx-auto mt-8 max-w-xl text-lg text-white/65">
-            Tell us about your ecommerce challenges. We&apos;ll give you a straight answer on what to fix first, on a free
+            Tell us about your e-commerce challenges. We&apos;ll give you a straight answer on what to fix first, on a free
             consultation or in a written audit.
           </p>
           <div className="mt-12 flex flex-wrap justify-center gap-4">
