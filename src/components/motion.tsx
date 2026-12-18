@@ -153,7 +153,7 @@ export function LineReveal({
     <div ref={ref}>
       <Tag id={id} className={className}>
         {lines.map((line, i) => (
-          <span key={i} className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
+          <span key={i} className="-mb-[0.12em] block overflow-hidden pr-[0.12em] pb-[0.12em]">
             <span
               className={`block transition-transform duration-[1100ms] ease-[cubic-bezier(.2,.7,.1,1)] motion-reduce:transition-none ${
                 shown ? "translate-y-0" : "translate-y-[110%] motion-reduce:translate-y-0"

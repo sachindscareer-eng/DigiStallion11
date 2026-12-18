@@ -14,7 +14,10 @@ export function SiteFooter() {
   const c = site.company;
   const year = new Date().getFullYear();
   // The premium pages (home and services) use the black theme; other pages keep navy until they are redesigned.
-  const dark = isPremiumPath(usePathname());
+  const pathname = usePathname();
+  const dark = isPremiumPath(pathname);
+  // The home page does not mention the sister company (owner's decision).
+  const showSister = pathname !== "/";
 
   return (
     <footer className={`${dark ? "bg-ink-black" : "bg-navy"} text-white/75`}>
@@ -25,6 +28,7 @@ export function SiteFooter() {
             <p className="mt-4 max-w-xs text-[0.95rem]">
               UK-based ecommerce growth and digital marketing support for online brands.
             </p>
+            {showSister && (
             <p className="mt-6 text-[0.95rem]">
               Selling on Amazon or eBay?{" "}
               <a
@@ -37,6 +41,7 @@ export function SiteFooter() {
               </a>
               , our sister company.
             </p>
+            )}
           </div>
 
           <FooterCol title="Services" links={liveServices.map((s) => ({ label: s.title, href: `/services/${s.slug}/` }))} dark={dark} />
