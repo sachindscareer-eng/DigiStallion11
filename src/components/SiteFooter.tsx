@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { isPremiumPath } from "@/content/media";
 import { legalNav, site } from "@/content/site";
 import { liveServices } from "@/content/services";
 import { solutions } from "@/content/solutions";
@@ -12,8 +13,8 @@ import { CookieSettingsLink } from "./CookieConsent";
 export function SiteFooter() {
   const c = site.company;
   const year = new Date().getFullYear();
-  // The home page uses the black theme; other pages keep navy until they are redesigned.
-  const dark = usePathname() === "/";
+  // The premium pages (home and services) use the black theme; other pages keep navy until they are redesigned.
+  const dark = isPremiumPath(usePathname());
 
   return (
     <footer className={`${dark ? "bg-ink-black" : "bg-navy"} text-white/75`}>

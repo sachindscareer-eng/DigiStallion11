@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Manrope, Source_Serif_4 } from "next/font/google";
 import { CookieConsent } from "@/components/CookieConsent";
+import { Cursor, ScrollProgressBar } from "@/components/motion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { isStaging, site } from "@/content/site";
@@ -38,12 +39,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <ScrollProgressBar />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}
         </main>
         <SiteFooter />
         <CookieConsent />
+        <Cursor />
         <JsonLd data={organizationSchema()} />
       </body>
     </html>

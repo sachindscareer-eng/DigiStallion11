@@ -1,10 +1,23 @@
 /* eslint-disable @next/next/no-img-element -- static export: plain <img> with explicit sizes */
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { Reveal, RotatingWord, ServiceExplorer, type ExplorerItem } from "@/components/HomeInteractive";
 import { Icon } from "@/components/Icon";
+import { AuditExplorer } from "@/components/interactive";
+import {
+  Counter,
+  ExpandingVideo,
+  HorizontalScroll,
+  LineReveal,
+  ParallaxField,
+  Reveal,
+  RotatingWord,
+  ScrollWords,
+  Spotlight,
+  Tilt,
+} from "@/components/motion";
+import { Aurora, CircleBadge, depth, display, Kicker, PButton, serif } from "@/components/premium";
 import { Container } from "@/components/ui";
+import { mediaFor, pop } from "@/content/media";
 import { models } from "@/content/models";
 import { liveServices } from "@/content/services";
 import { site } from "@/content/site";
@@ -17,300 +30,303 @@ export const metadata: Metadata = pageMeta({
   path: "/",
 });
 
-// Photos and clips are free Pixabay media (see public/media/CREDITS.md). They show generic products, not clients.
-const pop = {
-  pink: "#ff4f8b",
-  sun: "#ffd23f",
-  mint: "#7fe0c8",
-  lilac: "#b9a7ff",
-  peach: "#ffb38a",
-  blush: "#ffd6e3",
-};
-
 export default function HomePage() {
   return (
-    <>
+    <div className="bg-ink-black text-white">
       <Hero />
       <Ribbon />
-      <Intro />
-      <WhoWeHelp />
+      <ExpandingVideo src="/media/palette.mp4" poster="/media/palette-poster.webp" label="One team for your whole store">
+        <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-white/75">Marketing · Creative · Tech · Operations</p>
+        <p className={`${serif} mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,6vw,5.6rem)] leading-[1] text-white`}>
+          One team for your store, your ads <span className="italic text-pop-pink">and</span> your customers.
+        </p>
+      </ExpandingVideo>
+      <Statement />
+      <Numbers />
+      <ServicesRail />
       <Paths />
-      <Services />
+      <FirstMonth />
       <Platforms />
       <WaysToWork />
-      <FirstMonth />
       <Audit />
       <TradeStallion />
       <FinalCta />
-    </>
+    </div>
   );
 }
 
-/* ---------- Building blocks used only on this page ---------- */
-
-const serif = "font-[family-name:var(--font-serif)] font-normal tracking-[-0.015em]";
-const h2 = `${serif} text-[clamp(2.1rem,3.8vw,3.2rem)] leading-[1.08]`;
-
-function Kicker({ children, light = false, center = false }: { children: ReactNode; light?: boolean; center?: boolean }) {
-  return (
-    <p
-      className={`flex items-center gap-4 text-[0.7rem] font-semibold uppercase tracking-[0.22em] ${center ? "justify-center" : ""} ${
-        light ? "text-white/75" : "text-black/65"
-      }`}
-    >
-      <span className={`h-px w-10 ${light ? "bg-white/50" : "bg-black/40"}`} aria-hidden="true" />
-      {children}
-    </p>
-  );
-}
-
-type BtnVariant = "pink" | "outline-light" | "solid-dark" | "outline-dark" | "solid-light";
-
-function LineButton({
-  href,
-  children,
-  variant = "outline-light",
-  external = false,
-}: {
-  href: string;
-  children: ReactNode;
-  variant?: BtnVariant;
-  external?: boolean;
-}) {
-  const styles: Record<BtnVariant, string> = {
-    pink: "border-pop-pink bg-pop-pink text-black hover:border-white hover:bg-white",
-    "solid-light": "border-white bg-white text-black hover:border-pop-pink hover:bg-pop-pink",
-    "outline-light": "border-white/70 text-white hover:border-white hover:bg-white hover:text-black",
-    "solid-dark": "border-black bg-black text-white hover:bg-transparent hover:text-black",
-    "outline-dark": "border-black/70 text-black hover:border-black hover:bg-black hover:text-white",
-  };
-  const cls = `group inline-flex min-h-12 items-center justify-center gap-2.5 border px-7 text-[0.72rem] font-semibold uppercase tracking-[0.2em] transition-colors duration-200 ${styles[variant]}`;
-  const arrow = <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />;
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noopener" className={cls}>
-        {children}
-        <Icon name="external" className="h-3.5 w-3.5" />
-        <span className="sr-only">(opens in a new tab)</span>
-      </a>
-    );
-  }
-  return (
-    <Link href={href} className={cls}>
-      {children}
-      {arrow}
-    </Link>
-  );
-}
-
-function MoreLink({ href, children = "Find out more" }: { href: string; children?: ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="inline-block border-b-2 border-black pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-black transition-colors hover:border-pop-pink"
-    >
-      {children}
-    </Link>
-  );
-}
-
-/* ---------- 1. Hero: full-bleed video ---------- */
+/* ---------- 1. Hero ---------- */
 
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-ink-black text-white">
-      <video
-        className="absolute inset-0 -z-20 h-full w-full object-cover"
-        src="/media/palette.mp4"
-        poster="/media/palette-poster.webp"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(11_11_12/0.92)_0%,rgb(11_11_12/0.75)_45%,rgb(11_11_12/0.15)_100%)]"
-      />
-      <Container className="grid min-h-[calc(100svh-72px)] grid-cols-1 items-center gap-12 py-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:py-24">
+    <ParallaxField aria-labelledby="hero-title" className="ds-grain relative isolate overflow-hidden">
+      <Aurora />
+      <Container className="relative grid min-h-[calc(100svh-72px)] grid-cols-1 items-center gap-14 py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:py-10">
         <div>
-          <Kicker light>Your ecommerce growth partner</Kicker>
-          <h1 className={`${serif} mt-8 text-[clamp(2.8rem,6vw,5.4rem)] leading-[1.02] !text-white`}>
-            Helping ecommerce brands{" "}
-            <RotatingWord words={["launch", "grow", "scale", "sell more"]} colors={[pop.pink, pop.sun, pop.mint, pop.lilac]} />{" "}
-            online.
-          </h1>
-          <p className="mt-7 max-w-xl text-lg text-white/80">
-            Performance marketing, Shopify and WooCommerce websites, SEO, creative, email and day-to-day ecommerce
-            support, from one UK-based team.
-          </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <LineButton href="/book-a-consultation/" variant="pink">
-              Book a consultation
-            </LineButton>
-            <LineButton href="/free-audit/">Get a free audit</LineButton>
-          </div>
-          <p className="mt-8 text-sm text-white/60">For Shopify, WooCommerce and Amazon-led brands.</p>
+          <Reveal variant="fade">
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.05] py-1.5 pr-4 pl-2 text-[0.8rem] text-white/80 backdrop-blur-md">
+              <span className="relative grid h-5 w-5 place-items-center">
+                <span className="absolute h-full w-full animate-ping rounded-full bg-pop-mint/60 motion-reduce:hidden" />
+                <span className="h-2 w-2 rounded-full bg-pop-mint" />
+              </span>
+              UK-based · Ecommerce only
+            </span>
+          </Reveal>
+          <LineReveal
+            as="h1"
+            id="hero-title"
+            delay={150}
+            className={`${serif} mt-8 text-[clamp(2.9rem,6vw,5.4rem)] leading-[0.98] tracking-[-0.035em] !text-white`}
+            lines={[
+              "Helping ecommerce",
+              <>
+                brands{" "}
+                <RotatingWord words={["grow", "launch", "scale", "sell more"]} colors={[pop.pink, pop.sun, pop.mint, pop.lilac]} />
+              </>,
+              <span key="o" className="ds-gradient-text italic">
+                online.
+              </span>,
+            ]}
+          />
+          <Reveal delay={600}>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/70">
+              Performance marketing, Shopify and WooCommerce websites, SEO, creative, email and day-to-day ecommerce
+              support, from one UK-based team.
+            </p>
+          </Reveal>
+          <Reveal delay={750}>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <PButton href="/book-a-consultation/" variant="light">
+                Book a consultation
+              </PButton>
+              <PButton href="/free-audit/" variant="glass">
+                Get a free audit
+              </PButton>
+            </div>
+          </Reveal>
         </div>
 
-        {/* Two floating product shots: decoration only. */}
-        <div className="relative hidden h-[460px] lg:block" aria-hidden="true">
+        <HeroCollage />
+      </Container>
+
+      <div className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 lg:flex" aria-hidden="true">
+        <span className="text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-white/45">Scroll</span>
+        <span className="relative h-12 w-px overflow-hidden bg-white/15">
+          <span className="ds-scroll-cue absolute inset-x-0 top-0 h-1/2 bg-white" />
+        </span>
+      </div>
+    </ParallaxField>
+  );
+}
+
+/** Layered photos and UI cards that drift with the mouse. Decoration only. */
+function HeroCollage() {
+  return (
+    <Reveal variant="scale" delay={300} className="relative hidden h-[560px] lg:block">
+      <div aria-hidden="true" className="absolute inset-0">
+        <div className="absolute top-0 right-0 w-[64%]" style={depth(-26)}>
           <img
             src="/media/skincare-pink.webp"
             alt=""
             width={1280}
             height={1280}
-            className="absolute top-0 right-0 w-[62%] rotate-3 border-[6px] border-white object-cover shadow-[0_30px_60px_rgb(0_0_0/0.45)] transition-transform duration-500 hover:rotate-0"
+            className="aspect-[4/5] w-full rounded-[28px] object-cover shadow-[0_40px_80px_rgb(0_0_0/0.55)]"
           />
+        </div>
+        <div className="absolute bottom-0 left-0 w-[52%]" style={depth(34)}>
           <img
             src="/media/hoodies.webp"
             alt=""
             width={1280}
             height={848}
-            className="absolute bottom-0 left-0 w-[58%] -rotate-3 border-[6px] border-white object-cover shadow-[0_30px_60px_rgb(0_0_0/0.45)] transition-transform duration-500 hover:rotate-0"
+            className="aspect-[4/3] w-full rounded-[24px] object-cover shadow-[0_40px_80px_rgb(0_0_0/0.55)] ring-1 ring-white/10"
           />
-          <span className="absolute top-[46%] left-[38%] grid h-20 w-20 place-items-center rounded-full bg-pop-sun text-center text-[0.6rem] font-bold uppercase leading-tight tracking-[0.12em] text-black shadow-lg">
-            UK
-            <br />
-            based
+        </div>
+
+        {/* A plain report card: shapes only, no made-up numbers. */}
+        <div className="absolute top-[38%] left-[2%] w-56" style={depth(52)}>
+          <div className="ds-float rounded-2xl border border-white/15 bg-white/[0.08] p-4 shadow-2xl backdrop-blur-xl">
+            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-white/60">Monthly report</p>
+            <div className="mt-3 flex h-16 items-end gap-1.5">
+              {[0.5, 0.8, 0.6, 0.95, 0.7, 1, 0.85].map((h, i) => (
+                <span
+                  key={i}
+                  className="ds-bar w-full rounded-sm bg-gradient-to-t from-pop-pink to-pop-lilac"
+                  style={{ height: `${h * 100}%`, animationDelay: `${i * -0.4}s` }}
+                />
+              ))}
+            </div>
+            <p className="mt-3 text-[0.75rem] text-white/75">In plain English, every month</p>
+          </div>
+        </div>
+
+        <div className="absolute top-[8%] left-[18%]" style={depth(70)}>
+          <span className="ds-float flex items-center gap-2 rounded-full bg-pop-sun px-4 py-2 text-[0.75rem] font-semibold text-black shadow-xl [animation-delay:-2s]">
+            <Icon name="mail" className="h-4 w-4" /> Basket recovery: on
           </span>
         </div>
-      </Container>
-    </section>
+        <div className="absolute right-[4%] bottom-[18%]" style={depth(60)}>
+          <span className="ds-float flex items-center gap-2 rounded-full bg-pop-mint px-4 py-2 text-[0.75rem] font-semibold text-black shadow-xl [animation-delay:-4s]">
+            <Icon name="shield" className="h-4 w-4" /> Tracking checked
+          </span>
+        </div>
+      </div>
+    </Reveal>
   );
 }
 
-/* ---------- 2. Scrolling ribbon of what we do ---------- */
+/* ---------- 2. Ribbon ---------- */
 
 function Ribbon() {
-  const words = [
-    "Performance marketing",
-    "Shopify & WooCommerce",
-    "Organic growth & SEO",
-    "Creative & content",
-    "Email & retention",
-    "Ecommerce operations",
-  ];
-  const row = (
-    <div className="flex shrink-0 items-center">
+  const words = ["Performance marketing", "Shopify & WooCommerce", "Organic growth & SEO", "Creative & content", "Email & retention", "Ecommerce operations"];
+  const row = (hidden: boolean) => (
+    <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {words.map((w) => (
-        <span key={w} className={`${serif} flex items-center gap-8 px-8 text-[1.6rem] whitespace-nowrap text-black sm:text-[2rem]`}>
+        <span key={w} className={`${serif} flex items-center gap-10 px-10 text-[1.8rem] whitespace-nowrap sm:text-[2.4rem]`}>
           {w}
-          <span className="text-xl text-black/70">✦</span>
+          <span className="ds-spin inline-block text-xl text-pop-pink">✦</span>
         </span>
       ))}
     </div>
   );
   return (
-    <section aria-label="What we do" className="overflow-hidden border-y border-black bg-pop-sun py-5">
-      <div className="ds-marquee flex w-max">
-        {row}
-        <div aria-hidden="true" className="flex">
-          {row}
-        </div>
+    <section aria-label="What we do" className="overflow-hidden border-y border-white/10 py-6">
+      <div className="ds-marquee flex w-max text-white/85">
+        {row(false)}
+        {row(true)}
       </div>
     </section>
   );
 }
 
-/* ---------- 3. Intro statement with a turning badge ---------- */
+/* ---------- 3. Statement that lights up as you scroll ---------- */
 
-function Intro() {
+function Statement() {
   return (
-    <section id="intro" aria-label="About DigiStallion" className="scroll-mt-20 bg-pop-blush py-24 sm:py-32">
-      <Container className="relative">
-        <Reveal>
-          <p className={`${serif} mx-auto max-w-3xl text-center text-[clamp(1.6rem,2.8vw,2.4rem)] leading-[1.35] text-black`}>
-            DigiStallion is a UK-based ecommerce growth agency. We give online brands the marketing, creative, technical
-            and operations specialists they need,{" "}
-            <em className="text-[#c2185b]">without the cost of a full in-house team.</em>
-          </p>
-        </Reveal>
-        <div className="mt-12 flex justify-center lg:absolute lg:top-1/2 lg:right-0 lg:mt-0 lg:-translate-y-1/2">
-          <AuditBadge />
+    <section aria-label="About DigiStallion" className="relative py-28 sm:py-40">
+      <Container className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div>
+          <Kicker light>Who we are</Kicker>
+          <ScrollWords
+            className={`${serif} mt-8 text-[clamp(1.9rem,3.6vw,3.3rem)] leading-[1.18] text-white`}
+            accent={["without", "full", "in-house", "team"]}
+            text="DigiStallion is a UK-based ecommerce growth agency. We give online brands the marketing, creative, technical and operations specialists they need, without the cost of a full in-house team."
+          />
+        </div>
+        <div className="flex justify-center">
+          <CircleBadge href="/free-audit/" text="Free ecommerce audit · Let's talk · " label="Request a free ecommerce audit" />
         </div>
       </Container>
     </section>
   );
 }
 
-function AuditBadge() {
-  return (
-    <Link
-      href="/free-audit/"
-      className="group relative grid h-32 w-32 place-items-center rounded-full bg-black transition-transform hover:scale-105"
-    >
-      <svg viewBox="0 0 120 120" className="ds-spin absolute inset-0 h-full w-full" aria-hidden="true">
-        <defs>
-          <path id="badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
-        </defs>
-        <text fill="white" fontSize="9.2" letterSpacing="2.6" style={{ textTransform: "uppercase" }}>
-          <textPath href="#badge-circle">Free ecommerce audit · Let&apos;s talk · </textPath>
-        </text>
-      </svg>
-      <span className="grid h-12 w-12 place-items-center rounded-full bg-pop-pink text-black">
-        <Icon name="arrow" className="h-5 w-5 -rotate-45 transition-transform group-hover:rotate-0" />
-      </span>
-      <span className="sr-only">Request a free ecommerce audit</span>
-    </Link>
-  );
-}
+/* ---------- 4. Honest numbers (facts about how we work, not results) ---------- */
 
-/* ---------- 4. Who we help (in place of a client logo wall: we show no logos we have not earned) ---------- */
-
-function WhoWeHelp() {
-  const audience: [string, string][] = [
-    ["Established ecommerce brands", pop.pink],
-    ["Shopify store owners", pop.mint],
-    ["WooCommerce retailers", pop.sun],
-    ["Amazon brands going direct", pop.lilac],
-    ["Multichannel retailers", pop.peach],
-    ["Manufacturers and wholesalers", pop.blush],
+function Numbers() {
+  const items: [number, string, string][] = [
+    [6, "Specialist services", pop.pink],
+    [3, "Ways to work with us", pop.sun],
+    [1, "UK-based team", pop.mint],
+    [2, "Companies: your store and your marketplaces", pop.lilac],
   ];
   return (
-    <section aria-labelledby="help-title" className="bg-ink-black py-24 text-white sm:py-32">
-      <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-        <Reveal>
-          <ul className="grid grid-cols-2 border-t border-l border-white/15 sm:grid-cols-3">
-            {audience.map(([a, c]) => (
-              <li
-                key={a}
-                className="group relative flex min-h-36 items-center justify-center overflow-hidden border-r border-b border-white/15 p-5 text-center"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 translate-y-full transition-transform duration-300 group-hover:translate-y-0"
-                  style={{ background: c }}
-                />
-                <span className="relative text-[0.95rem] font-medium text-white/85 transition-colors group-hover:text-black">{a}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-        <Reveal delay={120}>
-          <Kicker light>Who we help</Kicker>
-          <h2 id="help-title" className={`${h2} mt-6 !text-white`}>
-            Built for brands that are already trading
-          </h2>
-          <p className="mt-6 max-w-lg text-white/70">
-            Our clients have products that sell and customers who come back. What they need is specialist help to grow
-            further, without building a full marketing department.
-          </p>
-          <p className="mt-4 max-w-lg text-white/70">
-            We work only with online retail, from our base in the UK, for brands in the UK and beyond.
-          </p>
-          <div className="mt-9">
-            <LineButton href="/about/">About us</LineButton>
-          </div>
-        </Reveal>
+    <section aria-label="DigiStallion in numbers" className="border-y border-white/10">
+      <Container>
+        <ul className="grid grid-cols-2 lg:grid-cols-4">
+          {items.map(([n, label, color], i) => (
+            <li key={label} className={`border-white/10 px-2 py-12 sm:px-8 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}>
+              <Reveal delay={i * 100}>
+                <Counter to={n} className={`${serif} block text-[clamp(3.5rem,7vw,6rem)] leading-none`} />
+                <span aria-hidden="true" className="mt-4 block h-1 w-10 rounded-full" style={{ background: color }} />
+                <p className="mt-4 max-w-[14rem] text-sm text-white/65">{label}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
 }
 
-/* ---------- 5. Where to start: photo cards ---------- */
+/* ---------- 5. Services: a row that slides sideways as you scroll ---------- */
+
+function ServicesRail() {
+  return (
+    <div className="py-24 lg:py-0">
+      <HorizontalScroll id="services" label="Our services">
+        <div className="flex w-[min(86vw,440px)] shrink-0 snap-start flex-col justify-center pr-6">
+          <Kicker light>Our services</Kicker>
+          <h2 className={`${serif} mt-6 text-[clamp(3rem,6vw,5.4rem)] leading-[0.98] !text-white`}>
+            Build, grow <span className="italic text-pop-pink">&amp;</span> run.
+          </h2>
+          <p className="mt-6 max-w-sm text-white/65">
+            Six specialist areas for online stores. Keep scrolling to see each one, or jump straight in.
+          </p>
+          <div className="mt-8">
+            <PButton href="/services/" variant="glass">
+              All services
+            </PButton>
+          </div>
+        </div>
+        {liveServices.map((s, i) => {
+          const m = mediaFor(s.slug);
+          return (
+            <Link
+              key={s.slug}
+              href={`/services/${s.slug}/`}
+              data-cursor="Explore"
+              className="group block w-[min(82vw,400px)] shrink-0 snap-start"
+            >
+              <Spotlight color="255 255 255" className="flex h-[min(72svh,620px)] flex-col rounded-[28px] border border-white/10 bg-ink-900">
+                <div className="relative h-[52%] overflow-hidden rounded-t-[28px]">
+                  <img
+                    src={m.image}
+                    alt={m.alt}
+                    width={m.width}
+                    height={m.height}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.2,.7,.1,1)] group-hover:scale-110"
+                  />
+                  <span className="absolute top-5 left-5 rounded-full px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-black" style={{ background: m.color }}>
+                    0{i + 1}
+                  </span>
+                </div>
+                <div className="relative z-10 flex flex-1 flex-col p-7">
+                  <h3 className={`${serif} text-[1.9rem] leading-tight !text-white`}>{s.title}</h3>
+                  <p className="mt-3 text-[0.95rem] text-white/65">{s.short}</p>
+                  <div className="mt-auto flex items-center justify-between pt-6">
+                    <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/75">Explore</span>
+                    <span
+                      aria-hidden="true"
+                      className="grid h-12 w-12 -rotate-45 place-items-center rounded-full text-black transition-transform duration-500 group-hover:rotate-0"
+                      style={{ background: m.color }}
+                    >
+                      <Icon name="arrow" className="h-5 w-5" />
+                    </span>
+                  </div>
+                </div>
+              </Spotlight>
+            </Link>
+          );
+        })}
+        <div className="flex w-[min(70vw,320px)] shrink-0 snap-start items-center justify-center">
+          <Link
+            href="/services/"
+            className="group grid aspect-square w-56 place-items-center rounded-full border border-white/20 text-center transition-all duration-500 hover:scale-105 hover:border-transparent hover:bg-pop-pink hover:text-black"
+          >
+            <span>
+              <span className={`${serif} block text-3xl`}>All services</span>
+              <Icon name="arrow" className="mx-auto mt-3 h-6 w-6 transition-transform group-hover:translate-x-1" />
+            </span>
+          </Link>
+        </div>
+      </HorizontalScroll>
+    </div>
+  );
+}
+
+/* ---------- 6. Where to start ---------- */
 
 function Paths() {
   const paths = [
@@ -343,53 +359,47 @@ function Paths() {
     },
   ];
   return (
-    <section aria-labelledby="paths-title" className="bg-white py-24 sm:py-32">
+    <section aria-labelledby="paths-title" className="rounded-t-[40px] bg-cream py-24 text-black sm:py-32">
       <Container>
-        <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <Kicker>Where to start</Kicker>
-            <h2 id="paths-title" className={`${h2} mt-6 !text-black`}>
-              Wherever your store is today
-            </h2>
+            <LineReveal id="paths-title" className={`${display} mt-6 !text-black`} lines={["Wherever your", <span key="s" className="italic">store is today.</span>]} />
           </div>
-          <LineButton href="/solutions/" variant="outline-dark">
-            All solutions
-          </LineButton>
-        </Reveal>
-        <ul className="mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
+          <Reveal>
+            <PButton href="/solutions/" variant="outline-dark">
+              All solutions
+            </PButton>
+          </Reveal>
+        </div>
+        <ul className="mt-16 grid gap-10 md:grid-cols-3 md:gap-6">
           {paths.map((p, i) => (
             <li key={p.title}>
-              <Reveal delay={i * 120}>
-                <Link href={p.href} className="group block">
-                  <div className="relative aspect-[4/5] overflow-hidden">
-                    <img
-                      src={p.img}
-                      alt={p.alt}
-                      width={1280}
-                      height={850}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    <span
-                      className="absolute top-4 left-4 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-black"
-                      style={{ background: p.color }}
-                    >
-                      {p.kicker}
+              <Reveal delay={i * 140}>
+                <Tilt>
+                  <Link href={p.href} data-cursor="View" className="group block">
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-[28px]">
+                      <img
+                        src={p.img}
+                        alt={p.alt}
+                        width={1280}
+                        height={854}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.2,.7,.1,1)] group-hover:scale-110"
+                      />
+                      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                      <span className="absolute top-5 left-5 rounded-full px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-black" style={{ background: p.color }}>
+                        {p.kicker}
+                      </span>
+                      <h3 className={`${serif} absolute right-6 bottom-6 left-6 text-[1.9rem] leading-tight !text-white`}>{p.title}</h3>
+                    </div>
+                    <p className="mt-5 text-black/65">{p.text}</p>
+                    <span className="mt-4 inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-black">
+                      See how we help
+                      <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1.5" />
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute right-4 bottom-4 grid h-14 w-14 translate-y-4 place-items-center rounded-full text-black opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100"
-                      style={{ background: p.color }}
-                    >
-                      <Icon name="arrow" className="h-5 w-5" />
-                    </span>
-                  </div>
-                  <h3 className={`${serif} mt-6 text-[1.75rem] leading-tight !text-black`}>{p.title}</h3>
-                  <p className="mt-3 text-black/65">{p.text}</p>
-                  <span className="mt-5 inline-block border-b-2 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-black" style={{ borderColor: p.color }}>
-                    See how we help
-                  </span>
-                </Link>
+                  </Link>
+                </Tilt>
               </Reveal>
             </li>
           ))}
@@ -399,136 +409,152 @@ function Paths() {
   );
 }
 
-/* ---------- 6. Services: interactive list with changing photo ---------- */
+/* ---------- 7. First month: cards that stack as you scroll (a typical start, not a promise) ---------- */
 
-function Services() {
-  const media: Record<string, [string, string, string]> = {
-    "performance-marketing": ["/media/phone-shopping.webp", "Shopping online on a tablet with a coffee", pop.pink],
-    "ecommerce-websites": ["/media/boutique.webp", "A colourful clothing boutique", pop.mint],
-    "organic-growth-seo": ["/media/vases-yellow.webp", "Ceramic vases on a yellow background", pop.sun],
-    "creative-content": ["/media/packaging.webp", "Product packaging laid out for a photoshoot", pop.peach],
-    "retention-automation": ["/media/lipsticks.webp", "Rows of red lipsticks", pop.lilac],
-    "ecommerce-operations": ["/media/jars.webp", "Skincare jars on a towel", pop.blush],
-  };
-  const items: ExplorerItem[] = liveServices.map((s) => {
-    const [image, alt, color] = media[s.slug] ?? ["/media/skincare-set.webp", "", pop.pink];
-    return { slug: s.slug, title: s.title, short: s.short, includes: s.includes.slice(0, 3).map((x) => x.title), image, alt, color };
-  });
+function FirstMonth() {
+  const steps = [
+    { when: "Week 1", title: "Listen and audit", text: "We learn your goals and margins, and check tracking, store and ad accounts.", color: pop.pink, icon: "search" as const },
+    { when: "Week 2", title: "Agree the plan", text: "A short written plan: what changes first, who does it and how we measure it.", color: pop.sun, icon: "flag" as const },
+    { when: "Weeks 3–4", title: "First changes live", text: "The quickest, highest-impact fixes go live, from tracking to product pages.", color: pop.mint, icon: "bolt" as const },
+    { when: "Every month", title: "Report and adjust", text: "A plain-English report of what we did and what changed, and what comes next.", color: pop.lilac, icon: "chart" as const },
+  ];
   return (
-    <section id="services" aria-labelledby="services-title" className="scroll-mt-20 bg-ink-black py-24 text-white sm:py-32">
-      <Container>
-        <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <Kicker light>Our services</Kicker>
-            <h2 id="services-title" className={`${serif} mt-6 text-[clamp(2.6rem,5vw,4.2rem)] leading-[1.02] !text-white`}>
-              Build, grow <span className="italic text-pop-pink">&amp;</span> run
-            </h2>
-            <p className="mt-6 text-white/70">
-              Six specialist areas for online stores. Hover or tap a service to see what it covers.
-            </p>
+    <section aria-labelledby="month-title" className="rounded-b-[40px] bg-cream pb-24 text-black sm:pb-32">
+      <Container className="grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <Kicker>How it starts</Kicker>
+          <LineReveal id="month-title" className={`${display} mt-6 !text-black`} lines={["Your first", <span key="m" className="italic">month with us.</span>]} />
+          <p className="mt-6 max-w-sm text-black/65">No long onboarding. A clear plan in week two, and changes live before the month is out.</p>
+          <div className="mt-8">
+            <PButton href="/how-we-work/" variant="dark">
+              How we work
+            </PButton>
           </div>
-          <LineButton href="/services/">All services</LineButton>
-        </Reveal>
-        <div className="mt-16">
-          <ServiceExplorer items={items} />
         </div>
+        <ol className="relative">
+          {steps.map((s, i) => (
+            <li key={s.title} className="sticky mb-8 last:mb-0" style={{ top: `${110 + i * 26}px` }}>
+              <div
+                className="flex min-h-[300px] flex-col rounded-[32px] p-8 shadow-[0_-12px_40px_rgb(0_0_0/0.08)] sm:p-10"
+                style={{ background: s.color }}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-black px-3.5 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white">{s.when}</span>
+                  <span className={`${serif} text-6xl leading-none text-black/25`}>0{i + 1}</span>
+                </div>
+                <div className="mt-auto pt-12">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-black/10">
+                    <Icon name={s.icon} className="h-7 w-7" />
+                  </span>
+                  <h3 className={`${serif} mt-6 text-[2.2rem] leading-tight !text-black`}>{s.title}</h3>
+                  <p className="mt-3 max-w-md text-black/75">{s.text}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </Container>
     </section>
   );
 }
 
-/* ---------- 7. Platforms (names as text: no partner badges unless held and approved) ---------- */
+/* ---------- 8. Who we help and the platforms we use (names as text: no badges unless held) ---------- */
 
 function Platforms() {
-  const platforms: [string, string][] = [
-    ["Shopify", pop.mint],
-    ["WooCommerce", pop.lilac],
-    ["Google Ads", pop.sun],
-    ["Merchant Center", pop.peach],
-    ["Meta", pop.pink],
-    ["Google Analytics 4", pop.sun],
-    ["Amazon", pop.peach],
-    ["eBay", pop.mint],
-  ];
+  const platforms = ["Shopify", "WooCommerce", "Google Ads", "Merchant Center", "Meta", "Google Analytics 4", "Amazon", "eBay"];
+  const audience = ["Established ecommerce brands", "Shopify store owners", "WooCommerce retailers", "Amazon brands going direct", "Multichannel retailers", "Manufacturers and wholesalers"];
+  const row = (items: string[], hidden: boolean) => (
+    <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
+      {items.map((p) => (
+        <span key={p} className={`${serif} ds-outline flex items-center gap-12 px-12 text-[clamp(3rem,7vw,6.5rem)] leading-none whitespace-nowrap`}>
+          {p}
+          <span aria-hidden="true" className="h-3 w-3 rounded-full bg-pop-pink" />
+        </span>
+      ))}
+    </div>
+  );
   return (
-    <section aria-labelledby="platforms-title" className="bg-[#efeaff] py-24 sm:py-32">
-      <Container className="grid grid-cols-1 items-start gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+    <section aria-labelledby="platforms-title" className="overflow-hidden py-24 sm:py-32">
+      <Container className="grid gap-10 lg:grid-cols-2 lg:items-end">
+        <div>
+          <Kicker light>Who we help</Kicker>
+          <LineReveal id="platforms-title" className={`${display} mt-6 !text-white`} lines={["Built for brands", <span key="a" className="italic text-pop-mint">already trading.</span>]} />
+        </div>
         <Reveal>
-          <Kicker>Platforms we work with</Kicker>
-          <h2 id="platforms-title" className={`${h2} mt-6 !text-black`}>
-            The technology behind your store
-          </h2>
-          <p className="mt-6 max-w-md text-black/65">
-            We build, connect and run the platforms ecommerce brands rely on, and make sure they all report the same
-            numbers.
+          <p className="max-w-lg text-white/65">
+            Our clients have products that sell and customers who come back. We build, connect and run the platforms they
+            rely on, and make sure they all report the same numbers.
           </p>
-        </Reveal>
-        <Reveal delay={120}>
-          <ul className="grid grid-cols-2 border-t border-l border-black/15 bg-white sm:grid-cols-4">
-            {platforms.map(([p, c]) => (
-              <li
-                key={p}
-                className="group relative flex min-h-28 items-center justify-center overflow-hidden border-r border-b border-black/15 p-4 text-center"
-              >
-                <span aria-hidden="true" className="absolute inset-0 scale-0 rounded-full transition-transform duration-500 group-hover:scale-150" style={{ background: c }} />
-                <span className="relative font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-black/80">{p}</span>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {audience.map((a) => (
+              <li key={a} className="rounded-full border border-white/15 px-4 py-2 text-sm text-white/80 transition-colors hover:border-pop-mint hover:bg-pop-mint hover:text-black">
+                {a}
               </li>
             ))}
           </ul>
         </Reveal>
       </Container>
+      <p className="sr-only">Platforms we work with: {platforms.join(", ")}.</p>
+      <div className="mt-20 space-y-4" aria-hidden="true">
+        <div className="ds-marquee flex w-max">
+          {row(platforms, false)}
+          {row(platforms, true)}
+        </div>
+        <div className="ds-marquee-rev flex w-max">
+          {row([...platforms].reverse(), false)}
+          {row([...platforms].reverse(), true)}
+        </div>
+      </div>
     </section>
   );
 }
 
-/* ---------- 8. Ways to work ---------- */
+/* ---------- 9. Ways to work ---------- */
 
 function WaysToWork() {
   const colors = [pop.pink, pop.sun, pop.mint];
+  const rgb = ["255 79 139", "255 210 63", "127 224 200"];
   return (
-    <section aria-labelledby="ways-title" className="bg-white py-24 sm:py-32">
+    <section aria-labelledby="ways-title" className="py-24 sm:py-32">
       <Container>
-        <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <Kicker>How we work</Kicker>
-            <h2 id="ways-title" className={`${h2} mt-6 !text-black`}>
-              Work with us the way that suits you
-            </h2>
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <Kicker light>How we work</Kicker>
+            <LineReveal id="ways-title" className={`${display} mt-6 !text-white`} lines={["Work with us", <span key="w" className="italic">your way.</span>]} />
           </div>
-          <LineButton href="/how-we-work/" variant="outline-dark">
-            How we work
-          </LineButton>
-        </Reveal>
-        <ol className="mt-14 grid gap-5 md:grid-cols-3">
+          <Reveal>
+            <PButton href="/how-we-work/" variant="glass">
+              How we work
+            </PButton>
+          </Reveal>
+        </div>
+        <ol className="mt-16 grid gap-5 md:grid-cols-3">
           {models.map((m, i) => (
             <li key={m.slug}>
               <Reveal delay={i * 120} className="h-full">
-                <div className="group relative flex h-full flex-col overflow-hidden border border-black/15 p-8 transition-colors duration-300 hover:border-black">
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-1.5 transition-all duration-300 group-hover:h-full group-hover:opacity-25"
-                    style={{ background: colors[i] }}
-                  />
-                  <span className={`${serif} relative text-6xl leading-none`} style={{ color: colors[i] }}>
-                    0{i + 1}
-                  </span>
-                  <h3 className={`${serif} relative mt-6 text-[2rem] !text-black`}>{m.title}</h3>
-                  <p className="relative mt-3 text-black/70">{m.summary}</p>
-                  <p className="relative mt-4 text-sm text-black/60">
-                    <span className="font-semibold text-black/85">Suits: </span>
-                    {m.suits}
-                  </p>
-                  <div className="relative mt-auto pt-8">
-                    <MoreLink href={`/how-we-work/${m.slug}/`} />
-                  </div>
-                </div>
+                <Spotlight color={rgb[i]} strength={0.22} className="h-full rounded-[28px] border border-white/10 bg-ink-900 transition-colors duration-500 hover:border-white/25">
+                  <Link href={`/how-we-work/${m.slug}/`} className="relative z-10 flex h-full flex-col p-8 sm:p-9">
+                    <span className="grid h-14 w-14 place-items-center rounded-2xl text-black" style={{ background: colors[i] }}>
+                      <Icon name={m.icon} className="h-7 w-7" />
+                    </span>
+                    <h3 className={`${serif} mt-8 text-[2.2rem] !text-white`}>{m.title}</h3>
+                    <p className="mt-3 text-white/70">{m.summary}</p>
+                    <p className="mt-4 text-sm text-white/50">
+                      <span className="font-semibold text-white/80">Suits: </span>
+                      {m.suits}
+                    </p>
+                    <span className="mt-auto flex items-center gap-2 pt-10 text-[0.7rem] font-semibold uppercase tracking-[0.2em]" style={{ color: colors[i] }}>
+                      Find out more <Icon name="arrow" className="h-4 w-4" />
+                    </span>
+                  </Link>
+                </Spotlight>
               </Reveal>
             </li>
           ))}
         </ol>
-        <p className="mt-10 text-sm text-black/55">
+        <p className="mt-10 text-sm text-white/50">
           Pricing depends on scope.{" "}
-          <Link href="/contact/" className="text-black underline underline-offset-4">
+          <Link href="/contact/" className="text-white underline underline-offset-4">
             Ask us about pricing
           </Link>
           .
@@ -538,48 +564,10 @@ function WaysToWork() {
   );
 }
 
-/* ---------- 9. First month (a typical start, not a promise of results) ---------- */
-
-function FirstMonth() {
-  const steps = [
-    { when: "Week 1", title: "Listen and audit", text: "We learn your goals and margins, and check tracking, store and ad accounts.", color: pop.pink },
-    { when: "Week 2", title: "Agree the plan", text: "A short written plan: what changes first, who does it and how we measure it.", color: pop.sun },
-    { when: "Weeks 3–4", title: "First changes live", text: "The quickest, highest-impact fixes go live, from tracking to product pages.", color: pop.mint },
-    { when: "Every month", title: "Report and adjust", text: "A plain-English report of what we did and what changed, and what comes next.", color: pop.lilac },
-  ];
-  return (
-    <section aria-labelledby="month-title" className="bg-ink-black py-24 text-white sm:py-32">
-      <Container>
-        <Reveal>
-          <Kicker light>How it starts</Kicker>
-          <h2 id="month-title" className={`${h2} mt-6 max-w-2xl !text-white`}>
-            Your first month with us
-          </h2>
-        </Reveal>
-        <ol className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          <span aria-hidden="true" className="absolute top-[11px] right-0 left-0 hidden h-px bg-white/20 lg:block" />
-          {steps.map((s, i) => (
-            <li key={s.title} className="relative">
-              <Reveal delay={i * 150}>
-                <span className="relative block h-6 w-6 rounded-full ring-4 ring-ink-black" style={{ background: s.color }} />
-                <p className="mt-6 text-[0.68rem] font-semibold uppercase tracking-[0.2em]" style={{ color: s.color }}>
-                  {s.when}
-                </p>
-                <h3 className={`${serif} mt-3 text-[1.6rem] !text-white`}>{s.title}</h3>
-                <p className="mt-3 text-[0.95rem] text-white/65">{s.text}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </Container>
-    </section>
-  );
-}
-
-/* ---------- 10. Free audit, with a short product clip ---------- */
+/* ---------- 10. Free audit ---------- */
 
 function Audit() {
-  const items = [
+  const items: [string, string][] = [
     ["Tracking", "Are GA4, Google Ads and Meta recording sales correctly?"],
     ["Site speed", "How quickly do key pages load on mobile?"],
     ["Product pages", "Do images, copy and reviews answer buyer questions?"],
@@ -588,49 +576,41 @@ function Audit() {
     ["Email flows", "Are basket, welcome and post-purchase emails in place?"],
   ];
   return (
-    <section aria-labelledby="audit-title" className="bg-[#fff1e8] py-24 sm:py-32">
-      <Container className="grid grid-cols-1 items-start gap-14 lg:grid-cols-2">
-        <Reveal>
-          <Kicker>Free ecommerce audit</Kicker>
-          <h2 id="audit-title" className={`${h2} mt-6 !text-black`}>
-            See where your sales are leaking
-          </h2>
-          <p className="mt-6 max-w-md text-black/65">
-            A written review of your store and marketing from an ecommerce specialist, with the changes we would make
-            first. No obligation.
-          </p>
-          <div className="relative mt-10 aspect-video overflow-hidden">
-            <video
-              className="h-full w-full object-cover"
-              src="/media/blush.mp4"
-              poster="/media/blush-poster.webp"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="none"
-              aria-hidden="true"
-            />
-          </div>
-        </Reveal>
-        <Reveal delay={120}>
-          <ol className="border-t-2 border-black">
-            {items.map(([t, d], i) => (
-              <li
-                key={t}
-                className="group grid grid-cols-[3rem_1fr] gap-x-4 gap-y-1 border-b border-black/15 py-5 transition-colors hover:bg-white sm:grid-cols-[3rem_11rem_1fr] sm:px-3"
-              >
-                <span className="text-[0.75rem] font-semibold tracking-[0.15em] text-[#e2551b]">0{i + 1}</span>
-                <span className={`${serif} text-[1.35rem] text-black`}>{t}</span>
-                <span className="col-start-2 text-black/65 sm:col-start-3">{d}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-10">
-            <LineButton href="/free-audit/" variant="solid-dark">
-              Request a free audit
-            </LineButton>
-          </div>
+    <section aria-labelledby="audit-title" className="ds-grain relative overflow-hidden border-t border-white/10 py-24 sm:py-32">
+      <Container className="grid gap-16 lg:grid-cols-2">
+        <div>
+          <Kicker light color={pop.mint}>
+            Free ecommerce audit
+          </Kicker>
+          <LineReveal id="audit-title" className={`${display} mt-6 !text-white`} lines={["See where your", <span key="l" className="ds-gradient-text italic">sales are leaking.</span>]} />
+          <Reveal>
+            <p className="mt-6 max-w-md text-white/65">
+              A written review of your store and marketing from an ecommerce specialist, with the changes we would make
+              first. No obligation.
+            </p>
+            <div className="relative mt-10 aspect-video overflow-hidden rounded-[28px]">
+              <video
+                className="h-full w-full object-cover"
+                src="/media/blush.mp4"
+                poster="/media/blush-poster.webp"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden="true"
+              />
+            </div>
+            <div className="mt-10">
+              <PButton href="/free-audit/" variant="pink">
+                Request a free audit
+              </PButton>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal delay={150}>
+          <p className="mb-8 text-sm text-white/55">What we check. Tap each one.</p>
+          <AuditExplorer items={items} />
         </Reveal>
       </Container>
     </section>
@@ -641,26 +621,31 @@ function Audit() {
 
 function TradeStallion() {
   return (
-    <section aria-labelledby="ts-title" className="bg-white py-24 sm:py-28">
-      <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-        <Reveal>
-          <Kicker>Our sister company</Kicker>
-          <h2 id="ts-title" className={`${h2} mt-6 !text-black`}>
-            Selling on Amazon or eBay too?
-          </h2>
-        </Reveal>
-        <Reveal delay={120}>
-          <p className="text-black/70">
-            TradeStallion manages marketplace accounts: listings, advertising, stock and account health. Together we cover
-            your own store and the marketplaces, so your brand grows in both places without the two clashing.
-          </p>
-          <div className="mt-8">
-            <LineButton href={site.tradeStallionUrl} variant="outline-dark" external>
-              Visit TradeStallion
-            </LineButton>
+    <section aria-labelledby="ts-title" className="bg-ink-black px-5 pb-24 sm:px-8 sm:pb-32">
+      <Reveal variant="scale">
+        <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[36px] bg-cream p-10 text-black sm:p-16">
+          <span aria-hidden="true" className="ds-blob ds-blob-b -top-24 -right-24 h-80 w-80 bg-pop-sun opacity-60" />
+          <div className="relative grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <Kicker color={pop.sun}>Our sister company</Kicker>
+              <h2 id="ts-title" className={`${display} mt-6 !text-black`}>
+                Selling on Amazon <span className="italic">or eBay too?</span>
+              </h2>
+            </div>
+            <div>
+              <p className="text-lg text-black/70">
+                TradeStallion manages marketplace accounts: listings, advertising, stock and account health. Together we
+                cover your own store and the marketplaces, so your brand grows in both places without the two clashing.
+              </p>
+              <div className="mt-8">
+                <PButton href={site.tradeStallionUrl} variant="dark" external>
+                  Visit TradeStallion
+                </PButton>
+              </div>
+            </div>
           </div>
-        </Reveal>
-      </Container>
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -669,44 +654,31 @@ function TradeStallion() {
 
 function FinalCta() {
   return (
-    <section aria-labelledby="cta-title" className="relative overflow-hidden bg-pop-pink py-28 text-center sm:py-36">
-      <img
-        src="/media/lipsticks.webp"
-        alt=""
-        width={853}
-        height={1280}
-        loading="lazy"
-        aria-hidden="true"
-        className="absolute top-1/2 -left-16 hidden w-64 -translate-y-1/2 -rotate-6 border-[6px] border-white shadow-2xl lg:block"
-      />
-      <img
-        src="/media/vases-yellow.webp"
-        alt=""
-        width={853}
-        height={1280}
-        loading="lazy"
-        aria-hidden="true"
-        className="absolute top-1/2 -right-16 hidden w-64 -translate-y-1/2 rotate-6 border-[6px] border-white shadow-2xl lg:block"
-      />
-      <Container className="relative">
-        <Reveal>
-          <Kicker center>Let&apos;s work together</Kicker>
-          <h2 id="cta-title" className={`${serif} mx-auto mt-8 max-w-3xl text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[1.03] !text-black`}>
-            Let&apos;s find what&apos;s holding your sales back.
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-black/75">
+    <ParallaxField aria-labelledby="cta-title" className="ds-grain relative isolate overflow-hidden border-t border-white/10 py-32 text-center sm:py-44">
+      <Aurora soft />
+      <Container>
+        <Kicker light center>
+          Let&apos;s work together
+        </Kicker>
+        <LineReveal
+          id="cta-title"
+          className={`${serif} mx-auto mt-8 text-[clamp(3.4rem,10vw,9rem)] leading-[0.92] tracking-[-0.04em] !text-white`}
+          lines={["Let's find what's", <span key="h" className="ds-gradient-text italic">holding you back.</span>]}
+        />
+        <Reveal delay={300}>
+          <p className="mx-auto mt-8 max-w-xl text-lg text-white/65">
             Tell us about your store and we&apos;ll send a clear, practical review of where the quickest gains are.
           </p>
-          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <LineButton href="/free-audit/" variant="solid-dark">
+          <div className="mt-12 flex flex-wrap justify-center gap-4">
+            <PButton href="/free-audit/" variant="light">
               Request a free audit
-            </LineButton>
-            <LineButton href="/book-a-consultation/" variant="outline-dark">
+            </PButton>
+            <PButton href="/book-a-consultation/" variant="glass">
               Book a consultation
-            </LineButton>
+            </PButton>
           </div>
         </Reveal>
       </Container>
-    </section>
+    </ParallaxField>
   );
 }

@@ -28,6 +28,8 @@
   --color-pop-lilac: #b9a7ff;
   --color-pop-mint: #7fe0c8;
   --color-pop-peach: #ffb38a;
+  --color-cream: #f4f1ec;
+  --color-ink-900: #141416;
 }
 
 @layer base {
@@ -90,6 +92,125 @@
 .ds-marquee:hover { animation-play-state: paused; }
 @keyframes ds-word-in { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
 .ds-word-in { animation: ds-word-in 0.5s ease-out; }
+.ds-marquee-rev { animation: ds-marquee 44s linear infinite reverse; }
+.ds-marquee-rev:hover { animation-play-state: paused; }
+
+/* ---------- Premium theme (home and services pages) ---------- */
+
+/* Lets <details> open and close with a height transition where the browser supports it. */
+:root { interpolate-size: allow-keywords; }
+details.ds-faq::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.45s cubic-bezier(0.2, 0.7, 0.1, 1), content-visibility 0.45s allow-discrete;
+}
+details.ds-faq[open]::details-content { height: auto; }
+
+/* Soft colour blobs drifting behind dark sections. */
+@keyframes ds-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(9%, -7%) scale(1.15); }
+  66% { transform: translate(-7%, 9%) scale(0.92); }
+}
+@keyframes ds-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-12%, -10%) scale(1.2); }
+}
+.ds-blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.5; will-change: transform; }
+.ds-blob-a { animation: ds-drift-a 22s ease-in-out infinite; }
+.ds-blob-b { animation: ds-drift-b 28s ease-in-out infinite; }
+
+/* Film grain over dark sections: one tiny inline SVG, no request. */
+.ds-grain { position: relative; }
+.ds-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Faint grid lines on dark backgrounds. */
+.ds-gridlines {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* Moving rainbow text. */
+@keyframes ds-shine { to { background-position: 200% center; } }
+.ds-gradient-text {
+  background: linear-gradient(90deg, #ff4f8b, #b9a7ff, #7fe0c8, #ffd23f, #ff4f8b);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ds-shine 7s linear infinite;
+}
+
+/* Outlined display text that fills in on hover. */
+.ds-outline { color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / 0.45); transition: color 0.35s, -webkit-text-stroke-color 0.35s; }
+.ds-outline:hover { color: #fff; -webkit-text-stroke-color: #fff; }
+.ds-outline-dark { color: transparent; -webkit-text-stroke: 1px rgb(0 0 0 / 0.5); transition: color 0.35s; }
+.ds-outline-dark:hover { color: #000; }
+
+/* Gentle floating for decorative chips. */
+@keyframes ds-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.ds-float { animation: ds-float 6s ease-in-out infinite; }
+
+/* Scroll cue in the hero. */
+@keyframes ds-scroll-cue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+.ds-scroll-cue { animation: ds-scroll-cue 1.8s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
+
+/* Animated bars in the hero's report card. */
+@keyframes ds-bar { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+.ds-bar { transform-origin: bottom; animation: ds-bar 3.2s ease-in-out infinite; }
+
+/* Cursor follower (desktop with a mouse only; added by <Cursor />). */
+.ds-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #fff;
+  border-radius: 9999px;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transition: width 0.3s, height 0.3s, background-color 0.3s, opacity 0.3s;
+}
+.ds-cursor-ring.is-hover { width: 64px; height: 64px; background: #fff; }
+.ds-cursor-ring.has-label { width: 92px; height: 92px; background: #ff4f8b; border-color: #ff4f8b; mix-blend-mode: normal; }
+.ds-cursor-ring span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #000;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ds-cursor-ring.has-label span { opacity: 1; }
+.ds-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #fff;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.ds-cursor-hidden { opacity: 0; }
 
 .prose-ds { color: var(--color-ink); }
 .prose-ds p + p { margin-top: 1rem; }

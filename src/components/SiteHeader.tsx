@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { isPremiumPath } from "@/content/media";
 import { mainNav } from "@/content/site";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
@@ -24,8 +25,9 @@ export function SiteHeader() {
   }, [open]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href);
-  // The home page opens on a black hero, so its header is black too (paper again while the mobile menu is open).
-  const dark = pathname === "/" && !open;
+  // The premium pages (home and services) open on a black hero, so their header is black too
+  // (paper again while the mobile menu is open).
+  const dark = isPremiumPath(pathname) && !open;
 
   return (
     <header
@@ -62,7 +64,7 @@ export function SiteHeader() {
             href="/free-audit/"
             className={
               dark
-                ? "inline-flex min-h-11 items-center border border-white px-5 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black"
+                ? "inline-flex min-h-11 items-center rounded-full bg-white px-5 text-[0.9rem] font-semibold text-black transition-colors hover:bg-pop-pink"
                 : "inline-flex min-h-11 items-center rounded-full bg-orange px-5 text-[0.95rem] font-semibold text-navy hover:bg-orange-600"
             }
           >
