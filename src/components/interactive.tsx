@@ -36,7 +36,7 @@ export function ProblemPicker({ services }: { services: PickerService[] }) {
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14">
       <div>
-        <p className="text-sm text-black/60" id="picker-help">
+        <p className="text-[0.95rem] font-medium text-black/75" id="picker-help">
           Tap everything that sounds like your store. Pick as many as you like.
         </p>
         <ul className="mt-5 grid gap-2.5 sm:grid-cols-2" aria-describedby="picker-help">
@@ -49,8 +49,8 @@ export function ProblemPicker({ services }: { services: PickerService[] }) {
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggle(c.key)}
-                  className={`group flex h-full w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-[0.92rem] leading-snug transition-all duration-300 ${
-                    on ? "border-black text-black shadow-[0_8px_24px_rgb(0_0_0/0.12)]" : "border-black/15 bg-white text-black/75 hover:border-black/50"
+                  className={`group flex h-full w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-[0.95rem] font-medium leading-snug transition-all duration-300 ${
+                    on ? "border-black text-black shadow-[0_8px_24px_rgb(0_0_0/0.12)]" : "border-black/15 bg-white text-black/90 hover:border-black/50"
                   }`}
                   style={on ? { background: color } : undefined}
                 >
@@ -249,7 +249,7 @@ export function FamiliarList({ problems, color, cta }: { problems: string[]; col
                 aria-pressed={on}
                 onClick={() => toggle(i)}
                 className={`group flex h-full w-full items-start gap-4 rounded-3xl border p-6 text-left transition-all duration-300 ${
-                  on ? "-translate-y-1 border-black text-black shadow-[0_18px_40px_rgb(0_0_0/0.12)]" : "border-black/12 bg-white text-black/80 hover:border-black/40"
+                  on ? "-translate-y-1 border-black text-black shadow-[0_18px_40px_rgb(0_0_0/0.12)]" : "border-black/12 bg-white text-black/90 hover:border-black/40"
                 }`}
                 style={on ? { background: color } : undefined}
               >
@@ -283,7 +283,7 @@ export function FamiliarList({ problems, color, cta }: { problems: string[]; col
             </Link>
           </>
         ) : (
-          <p className="text-black/55">Tap the ones that sound like your store.</p>
+          <p className="font-medium text-black/75">Tap the ones that sound like your store.</p>
         )}
       </div>
     </div>

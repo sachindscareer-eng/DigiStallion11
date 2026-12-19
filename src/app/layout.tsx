@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Manrope, Source_Serif_4 } from "next/font/google";
+import { JetBrains_Mono, Roboto, Source_Serif_4 } from "next/font/google";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Cursor, ScrollProgressBar } from "@/components/motion";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -9,8 +9,7 @@ import { JsonLd, organizationSchema } from "@/lib/seo";
 import "./globals.css";
 
 // Fonts are downloaded at build time and served from our own domain (no Google request from visitors).
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", weight: ["600", "700", "800"] });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const roboto = Roboto({ subsets: ["latin"], variable: "--font-roboto" });
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", weight: ["400", "500"] });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", weight: ["500"] });
 
@@ -31,7 +30,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${manrope.variable} ${inter.variable} ${jetbrains.variable} ${serif.variable}`}>
+    <html lang="en-GB" className={`${roboto.variable} ${jetbrains.variable} ${serif.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

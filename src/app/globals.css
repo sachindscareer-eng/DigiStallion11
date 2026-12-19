@@ -17,8 +17,8 @@
   --color-teal-700: #1f7a6f;
   --color-ts-navy: #003057;
 
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --font-serif: var(--font-serif), ui-serif, Georgia, serif;
   --color-ink-black: #0b0b0c;
@@ -43,7 +43,7 @@
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
+    font-weight: 450;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
