@@ -6,131 +6,10 @@
 // and still makes sense with reduced motion.
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Icon } from "./Icon";
-import { useMedia, useReducedMotion } from "./motion";
 
 const serif = "font-[family-name:var(--font-serif)] font-normal tracking-[-0.015em]";
-
-/* ---------- Services list with a photo that follows the mouse ---------- */
-
-export type HoverItem = {
-  href: string;
-  title: string;
-  short: string;
-  tags: string[];
-  image: string;
-  alt: string;
-  color: string;
-};
-
-export function HoverImageList({ items }: { items: HoverItem[] }) {
-  const box = useRef<HTMLDivElement>(null);
-  const float = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState<number | null>(null);
-  const fine = useMedia("(pointer: fine)");
-  const reduced = useReducedMotion();
-  const follow = fine && !reduced;
-
-  useEffect(() => {
-    const b = box.current;
-    const f = float.current;
-    if (!b || !f || !follow) return;
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-    const loop = () => {
-      x += (tx - x) * 0.14;
-      y += (ty - y) * 0.14;
-      f.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${((tx - x) * 0.04).toFixed(2)}deg)`;
-      raf = requestAnimationFrame(loop);
-    };
-    const onMove = (e: PointerEvent) => {
-      const r = b.getBoundingClientRect();
-      tx = e.clientX - r.left;
-      ty = e.clientY - r.top;
-    };
-    b.addEventListener("pointermove", onMove);
-    raf = requestAnimationFrame(loop);
-    return () => {
-      b.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(raf);
-    };
-  }, [follow]);
-
-  return (
-    <div ref={box} className="relative" onPointerLeave={() => setActive(null)}>
-      <ol className="border-t border-white/15">
-        {items.map((s, i) => (
-          <li key={s.href} className="border-b border-white/15">
-            <Link
-              href={s.href}
-              data-cursor="Explore"
-              onPointerEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              onBlur={() => setActive(null)}
-              className="group relative grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 gap-y-3 py-8 sm:grid-cols-[4rem_1fr_auto] sm:py-10"
-            >
-              <span className="text-[0.72rem] font-semibold tracking-[0.18em] text-white/40 transition-colors group-hover:text-white">
-                0{i + 1}
-              </span>
-              <span className="min-w-0">
-                <span
-                  className={`${serif} block text-[clamp(1.9rem,4.6vw,4rem)] leading-[1.02] text-white transition-all duration-500 group-hover:translate-x-3`}
-                  style={{ color: active === i ? s.color : undefined }}
-                >
-                  {s.title}
-                </span>
-                <span className="mt-3 block max-w-xl text-white/60 transition-colors group-hover:text-white/85">{s.short}</span>
-                <span className="mt-4 flex flex-wrap gap-2">
-                  {s.tags.map((t) => (
-                    <span key={t} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">
-                      {t}
-                    </span>
-                  ))}
-                </span>
-              </span>
-              <span
-                aria-hidden="true"
-                className="grid h-14 w-14 place-items-center rounded-full border border-white/25 text-white transition-all duration-500 group-hover:rotate-0 group-hover:border-transparent group-hover:text-black sm:h-20 sm:w-20 -rotate-45"
-                style={{ background: active === i ? s.color : undefined }}
-              >
-                <Icon name="arrow" className="h-5 w-5 sm:h-6 sm:w-6" />
-              </span>
-              {/* Touch screens and keyboards: a small photo inside the row instead of the floating one. */}
-              <img
-                src={s.image}
-                alt=""
-                loading="lazy"
-                className={`col-start-2 aspect-[16/10] w-full max-w-sm rounded-2xl object-cover ${follow ? "hidden" : "block"}`}
-              />
-            </Link>
-          </li>
-        ))}
-      </ol>
-
-      {follow && (
-        <div
-          ref={float}
-          aria-hidden="true"
-          className={`pointer-events-none absolute top-0 left-0 z-20 hidden aspect-[4/5] w-[300px] overflow-hidden rounded-3xl shadow-[0_40px_80px_rgb(0_0_0/0.5)] transition-[opacity,scale] duration-500 lg:block ${
-            active === null ? "scale-75 opacity-0" : "scale-100 opacity-100"
-          }`}
-        >
-          {items.map((s, i) => (
-            <img
-              key={s.href}
-              src={s.image}
-              alt=""
-              loading="lazy"
-              className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${
-                active === i ? "scale-100 opacity-100" : "scale-125 opacity-0"
-              }`}
-            />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
 
 /* ---------- "Not sure where to start?" problem picker ---------- */
 
@@ -160,7 +39,7 @@ export function ProblemPicker({ services }: { services: PickerService[] }) {
         <p className="text-sm text-black/60" id="picker-help">
           Tap everything that sounds like your store. Pick as many as you like.
         </p>
-        <ul className="mt-5 flex flex-wrap gap-2.5" aria-describedby="picker-help">
+        <ul className="mt-5 grid gap-2.5 sm:grid-cols-2" aria-describedby="picker-help">
           {chips.map((c) => {
             const on = picked.includes(c.key);
             const color = services.find((s) => s.slug === c.slug)?.color;
@@ -170,7 +49,7 @@ export function ProblemPicker({ services }: { services: PickerService[] }) {
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggle(c.key)}
-                  className={`group inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-left text-[0.92rem] transition-all duration-300 ${
+                  className={`group flex h-full w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-[0.92rem] leading-snug transition-all duration-300 ${
                     on ? "border-black text-black shadow-[0_8px_24px_rgb(0_0_0/0.12)]" : "border-black/15 bg-white text-black/75 hover:border-black/50"
                   }`}
                   style={on ? { background: color } : undefined}
@@ -491,6 +370,130 @@ export function AuditExplorer({ items }: { items: [string, string][] }) {
           .
         </p>
       )}
+    </div>
+  );
+}
+
+/* ---------- "Inside each service": pick a service, see everything it includes ---------- */
+
+export type ExplorerService = {
+  slug: string;
+  title: string;
+  short: string;
+  headline: string;
+  intro: string;
+  includes: { title: string; text: string }[];
+  outcomes: string[];
+  image: string;
+  alt: string;
+  color: string;
+};
+
+export function ServiceExplorer({ services }: { services: ExplorerService[] }) {
+  const [i, setI] = useState(0);
+  const s = services[i];
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1fr)] lg:gap-14">
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <ul
+          role="tablist"
+          aria-label="Choose a service"
+          className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-white/12 lg:px-0 lg:pb-0"
+        >
+          {services.map((sv, n) => {
+            const on = n === i;
+            return (
+              <li key={sv.slug} className="shrink-0 lg:border-b lg:border-white/12">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={on}
+                  aria-controls="service-panel"
+                  onClick={() => setI(n)}
+                  className={`group relative flex w-full items-center gap-4 rounded-full border px-4 py-2.5 text-left transition-all duration-300 lg:rounded-none lg:border-0 lg:px-0 lg:py-5 ${
+                    on ? "border-transparent text-black lg:text-white" : "border-white/15 text-white/55 hover:text-white"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 -z-0 rounded-full lg:hidden ${on ? "opacity-100" : "opacity-0"}`}
+                    style={{ background: sv.color }}
+                  />
+                  <span className="relative hidden w-7 text-[0.7rem] font-semibold tracking-[0.16em] lg:block" style={{ color: on ? sv.color : undefined }}>
+                    0{n + 1}
+                  </span>
+                  <span className={`${serif} relative min-w-0 flex-1 text-left text-[1.05rem] leading-tight whitespace-nowrap transition-transform duration-300 lg:text-[1.35rem] lg:whitespace-normal ${on ? "lg:translate-x-2" : ""}`}>
+                    {sv.title}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`relative ml-auto hidden h-9 w-9 shrink-0 place-items-center rounded-full text-black transition-all duration-300 lg:grid ${on ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}
+                    style={{ background: sv.color }}
+                  >
+                    <Icon name="arrow" className="h-4 w-4" />
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div id="service-panel" role="tabpanel" aria-live="polite" key={s.slug} className="ds-word-in">
+        <div className="relative aspect-[16/8] overflow-hidden rounded-[28px]">
+          <img src={s.image} alt={s.alt} loading="lazy" className="h-full w-full object-cover" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+          <div className="absolute right-6 bottom-6 left-6 sm:right-9 sm:bottom-8 sm:left-9">
+            <span className="rounded-full px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-black" style={{ background: s.color }}>
+              {s.includes.length} services inside
+            </span>
+            <p className={`${serif} mt-4 max-w-xl text-[clamp(1.7rem,3vw,2.6rem)] leading-[1.05] text-white`}>{s.headline}</p>
+          </div>
+        </div>
+        <p className="mt-8 max-w-2xl text-lg text-white/70">{s.intro}</p>
+
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          {s.includes.map((x, n) => (
+            <li
+              key={x.title}
+              className="ds-word-in group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.06]"
+              style={{ animationDelay: `${n * 50}ms`, animationFillMode: "both" }}
+            >
+              <div className="flex items-start gap-4">
+                <span className="mt-0.5 text-[0.7rem] font-semibold tracking-[0.14em]" style={{ color: s.color }}>
+                  {String(n + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <p className="font-semibold text-white">{x.title}</p>
+                  <p className="mt-1.5 text-[0.92rem] leading-relaxed text-white/60">{x.text}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 rounded-2xl p-6 text-black sm:p-7" style={{ background: s.color }}>
+          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-black/60">What you get</p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+            {s.outcomes.map((o) => (
+              <li key={o} className="flex gap-2.5 text-[0.95rem] leading-snug">
+                <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2.75} />
+                {o}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <Link
+          href={`/services/${s.slug}/`}
+          className="group mt-8 inline-flex min-h-14 items-center gap-4 rounded-full bg-white py-2 pr-2 pl-7 font-semibold text-black transition-colors hover:bg-pop-pink"
+        >
+          Explore {s.title}
+          <span className="grid h-10 w-10 -rotate-45 place-items-center rounded-full bg-black text-white transition-transform duration-500 group-hover:rotate-0">
+            <Icon name="arrow" className="h-4 w-4" />
+          </span>
+        </Link>
+      </div>
     </div>
   );
 }
