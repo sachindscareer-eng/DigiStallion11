@@ -162,6 +162,8 @@ export function LineReveal({
             >
               {line}
             </span>
+            {/* A real space, so the heading's text reads "pay their" and not "paytheir" to search engines and screen readers. */}
+            {i < lines.length - 1 && " "}
           </span>
         ))}
       </Tag>

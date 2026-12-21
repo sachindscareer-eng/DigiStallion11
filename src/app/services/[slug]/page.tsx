@@ -23,13 +23,18 @@ export async function generateMetadata(props: PageProps<"/services/[slug]">): Pr
   const { slug } = await props.params;
   const s = getService(slug);
   if (!s) return {};
-  return pageMeta({ title: `${s.title} for Ecommerce Brands`, description: s.metaDescription, path: `/services/${s.slug}/` });
+  return pageMeta({ title: s.seoTitle, description: s.metaDescription, path: `/services/${s.slug}/` });
 }
 
 /** "#ff4f8b" -> "255 79 139", for rgb() with an alpha. */
 function rgb(hex: string) {
   const n = parseInt(hex.slice(1), 16);
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
+}
+
+/** "ecommerce SEO" -> "Ecommerce SEO", for a keyword that starts a heading. */
+function cap(text: string) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 export default async function ServicePage(props: PageProps<"/services/[slug]">) {
@@ -45,12 +50,18 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
       <Hero s={s} index={index} />
       <Familiar s={s} />
       <Includes s={s} />
+      <Overview s={s} />
+      <Process s={s} />
       <Outcomes s={s} />
       <section aria-labelledby="models-title" className="rounded-[40px] bg-cream py-24 text-black sm:py-32">
         <Container className="grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div>
             <Kicker color={m.color}>Ways to work</Kicker>
-            <LineReveal id="models-title" className={`${display} mt-6 !text-black`} lines={["Start small,", <span key="o" className="italic">or hand it over.</span>]} />
+            <LineReveal
+              id="models-title"
+              className={`${display} mt-6 !text-black`}
+              lines={[`${cap(s.keyword)} projects,`, <span key="o" className="italic">or monthly support.</span>]}
+            />
             <p className="mt-6 max-w-sm text-black/65">
               Every service can be bought as a one-off project or as monthly support. Pricing depends on scope.
             </p>
@@ -66,7 +77,11 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             <Kicker light color={m.color}>
               Questions
             </Kicker>
-            <LineReveal id="faq-title" className={`${display} mt-6 !text-white`} lines={["Asked", <span key="o" className="italic">often.</span>]} />
+            <LineReveal
+              id="faq-title"
+              className={`${display} mt-6 !text-white`}
+              lines={[cap(s.keyword), <span key="o" className="italic" style={{ color: m.color }}>FAQs.</span>]}
+            />
           </div>
           <Reveal>
             <FaqList items={s.faqs} dark />
@@ -88,8 +103,9 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           "@context": "https://schema.org",
           "@type": "Service",
           name: s.title,
+          alternateName: cap(s.keyword),
           description: s.metaDescription,
-          serviceType: s.title,
+          serviceType: cap(s.keyword),
           areaServed: "GB",
           url: new URL(`/services/${s.slug}/`, site.url).toString(),
           provider: { "@type": "Organization", name: site.name, url: site.url },
@@ -157,7 +173,7 @@ function Hero({ s, index }: { s: Service; index: number }) {
             id="service-title"
             delay={180}
             className={`${serif} mt-8 text-[clamp(2.6rem,5.2vw,4.8rem)] leading-[1] tracking-[-0.035em] !text-white`}
-            lines={splitHeadline(s.headline, m.color)}
+            lines={splitHeadline(s.h1, m.color)}
           />
           <Reveal delay={500}>
             <p className="mt-8 max-w-xl text-lg text-white/70">{s.intro}</p>
@@ -225,7 +241,11 @@ function Familiar({ s }: { s: Service }) {
       <Container className="grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <div>
           <Kicker color={m.color}>Sound familiar?</Kicker>
-          <LineReveal id="familiar-title" className={`${display} mt-6 !text-black`} lines={["The problems", <span key="w" className="italic">we fix.</span>]} />
+          <LineReveal
+            id="familiar-title"
+            className={`${display} mt-6 !text-black`}
+            lines={[`${cap(s.keyword)} problems`, <span key="w" className="italic">we fix.</span>]}
+          />
         </div>
         <Reveal>
           <FamiliarList problems={s.problems} color={m.color} cta="Talk to us about it" />
@@ -243,7 +263,11 @@ function Includes({ s }: { s: Service }) {
         <div className="flex flex-col justify-between gap-6 border-t border-black/10 pt-24 md:flex-row md:items-end">
           <div>
             <Kicker color={m.color}>What&apos;s included</Kicker>
-            <LineReveal id="includes-title" className={`${display} mt-6 !text-black`} lines={["Everything under", <span key="o" className="italic">one roof.</span>]} />
+            <LineReveal
+              id="includes-title"
+              className={`${display} mt-6 !text-black`}
+              lines={[`${cap(s.keyword)} services,`, <span key="o" className="italic">under one roof.</span>]}
+            />
           </div>
           <p className="max-w-sm text-black/60">Pick the parts you need. We&apos;ll recommend where to start after a short call.</p>
         </div>
@@ -269,6 +293,89 @@ function Includes({ s }: { s: Service }) {
   );
 }
 
+/** Long-form explainer: answers the question searchers ask, in an editorial two-column layout. */
+function Overview({ s }: { s: Service }) {
+  const m = mediaFor(s.slug);
+  const [lead, ...rest] = s.overview.body;
+  return (
+    <section aria-labelledby="overview-title" className="py-24 sm:py-32">
+      <Container className="grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <Kicker light color={m.color}>
+            The basics
+          </Kicker>
+          <LineReveal id="overview-title" className={`${display} mt-6 !text-white`} lines={splitHeadline(s.overview.title, m.color)} />
+          {s.platforms && (
+            <Reveal delay={200}>
+              <p className="mt-12 text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-white/55">Platforms we work in</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {s.platforms.map((p) => (
+                  <li
+                    key={p}
+                    className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[0.85rem] text-white/80 backdrop-blur-md"
+                  >
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+        </div>
+        <Reveal>
+          <div className="relative border-l pl-8 sm:pl-12" style={{ borderColor: `rgb(${rgb(m.color)} / 0.45)` }}>
+            <p className={`${serif} text-[clamp(1.45rem,2.3vw,2rem)] leading-snug text-white`}>{lead}</p>
+            <div className="mt-10 space-y-6 text-lg leading-relaxed text-white/65">
+              {rest.map((para) => (
+                <p key={para.slice(0, 40)}>{para}</p>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
+/** Four numbered steps. */
+function Process({ s }: { s: Service }) {
+  const m = mediaFor(s.slug);
+  return (
+    <section aria-labelledby="process-title" className="rounded-[40px] bg-cream py-24 text-black sm:py-32">
+      <Container>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <Kicker color={m.color}>How it works</Kicker>
+            <LineReveal
+              id="process-title"
+              className={`${display} mt-6 !text-black`}
+              lines={[`Our ${s.keyword} process,`, <span key="s" className="italic">step by step.</span>]}
+            />
+          </div>
+          <p className="max-w-sm text-black/60">Clear steps, agreed with you up front, so you always know what happens next.</p>
+        </div>
+        <ol className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {s.process.map((step, i) => (
+            <li key={step.title}>
+              <Reveal delay={i * 120} className="h-full">
+                <div className="flex h-full flex-col rounded-[28px] border border-black/10 bg-white p-8 transition-shadow duration-500 hover:shadow-[0_24px_60px_rgb(0_0_0/0.1)]">
+                  <span
+                    className="grid h-16 w-16 place-items-center rounded-full text-[0.8rem] font-semibold tracking-[0.18em] text-black"
+                    style={{ background: m.color }}
+                  >
+                    0{i + 1}
+                  </span>
+                  <h3 className={`${serif} mt-8 text-[1.6rem] leading-tight !text-black`}>{step.title}</h3>
+                  <p className="mt-3 text-black/65">{step.text}</p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
+  );
+}
+
 function Outcomes({ s }: { s: Service }) {
   const m = mediaFor(s.slug);
   return (
@@ -278,7 +385,7 @@ function Outcomes({ s }: { s: Service }) {
           What you get
         </Kicker>
         <h2 id="outcomes-title" className="sr-only">
-          What you get
+          What you get from our {s.keyword} service
         </h2>
         <ol className="mt-10 border-t border-white/15">
           {s.outcomes.map((o, i) => (

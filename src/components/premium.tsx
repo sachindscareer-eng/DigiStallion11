@@ -117,7 +117,7 @@ export function FaqList({ items, dark = false }: { items: { q: string; a: string
       {items.map((f) => (
         <details key={f.q} className={`ds-faq group border-b ${dark ? "border-white/15" : "border-black/15"}`}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6">
-            <span className={`${serif} text-[1.35rem] leading-snug sm:text-[1.6rem] ${dark ? "text-white" : "text-black"}`}>{f.q}</span>
+            <h3 className={`${serif} text-[1.35rem] leading-snug sm:text-[1.6rem] ${dark ? "!text-white" : "!text-black"}`}>{f.q}</h3>
             <span
               aria-hidden="true"
               className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-full border transition-all duration-500 group-open:rotate-[135deg] group-open:border-transparent group-open:bg-pop-pink ${

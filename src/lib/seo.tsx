@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { isStaging, site } from "@/content/site";
 
+/**
+ * `title` is the complete <title>, brand included: it is used as-is and the
+ * layout's "%s | DigiStallion" template is skipped, so the brand never appears twice.
+ * Keep it to about 60 characters, main search term first.
+ */
 export function pageMeta({
   title,
   description,
@@ -14,7 +19,7 @@ export function pageMeta({
 }): Metadata {
   const url = new URL(path, site.url).toString();
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: {

@@ -12,9 +12,9 @@ import { site } from "@/content/site";
 import { breadcrumbSchema, JsonLd, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Ecommerce Services | Marketing, Websites, SEO & Operations",
+  title: "Ecommerce Services UK | PPC, SEO & Websites | DigiStallion",
   description:
-    "Ecommerce services from one UK-based team: performance marketing, Shopify and WooCommerce websites, SEO, creative, email and retention, and day-to-day ecommerce operations.",
+    "Ecommerce services from one UK team: PPC, Shopify and WooCommerce websites, ecommerce SEO, creative, email marketing and day-to-day store operations.",
   path: "/services/",
 });
 
@@ -52,7 +52,7 @@ export default function ServicesPage() {
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Kicker light>Questions</Kicker>
-            <LineReveal id="faq-title" className={`${display} mt-6 !text-white`} lines={["Good to", <span key="k" className="italic">know.</span>]} />
+            <LineReveal id="faq-title" className={`${display} mt-6 !text-white`} lines={["Ecommerce services", <span key="k" className="italic">FAQs.</span>]} />
             <Reveal>
               <div className="mt-10 rounded-[28px] border border-white/10 bg-ink-900 p-7">
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-pop-pink text-black">
@@ -127,7 +127,7 @@ function Hero() {
             id="services-title"
             delay={120}
             className={`${serif} mt-10 text-[clamp(2.9rem,6vw,5.6rem)] leading-[0.98] tracking-[-0.035em] !text-white`}
-            lines={["Six ways we", <>grow your <span className="ds-gradient-text italic">online store.</span></>]}
+            lines={["Ecommerce services", <>to grow your <span className="ds-gradient-text italic">online store.</span></>]}
           />
           <Reveal delay={450}>
             <p className="mt-8 max-w-xl text-lg text-white/70">
@@ -204,7 +204,7 @@ function Bento() {
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Kicker light>Our services</Kicker>
-            <LineReveal id="index-title" className={`${display} mt-6 !text-white`} lines={["Build, grow", <><span className="italic text-pop-pink">&amp;</span> run.</>]} />
+            <LineReveal id="index-title" className={`${display} mt-6 !text-white`} lines={["Six ecommerce services.", <>Build, grow <span className="italic text-pop-pink">&amp;</span> run.</>]} />
           </div>
           <p className="max-w-sm text-white/55">Six specialist areas. Use one, or combine them into a single plan for your store.</p>
         </div>

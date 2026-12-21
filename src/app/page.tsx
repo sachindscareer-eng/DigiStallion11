@@ -25,9 +25,9 @@ import { pageMeta } from "@/lib/seo";
 const hy = (text: string) => text.replace(/\b([Ee])commerce/g, "$1-commerce");
 
 export const metadata: Metadata = pageMeta({
-  title: "DigiStallion | Your E-commerce Growth Partner",
+  title: "E-commerce Agency UK | Marketing, Websites & SEO | DigiStallion",
   description:
-    "UK-based e-commerce growth and digital marketing agency helping brands build, manage and grow their online businesses: performance marketing, websites, SEO, creative, retention and e-commerce operations.",
+    "UK e-commerce agency helping online brands grow: PPC, Shopify and WooCommerce websites, SEO, email marketing, creative and e-commerce operations.",
   path: "/",
 });
 
@@ -72,7 +72,7 @@ function Hero() {
                 <span className="absolute h-full w-full animate-ping rounded-full bg-pop-mint/60 motion-reduce:hidden" />
                 <span className="h-2 w-2 rounded-full bg-pop-mint" />
               </span>
-              UK-based e-commerce growth agency
+              Marketing · Websites · SEO · Operations
             </span>
           </Reveal>
           <LineReveal
@@ -82,10 +82,10 @@ function Hero() {
             className={`${serif} mt-8 text-[clamp(2.8rem,5.2vw,4.8rem)] leading-[1] tracking-[-0.035em] !text-white`}
             lines={[
               <>
-                Your <span className="whitespace-nowrap">e-commerce</span>
+                UK <span className="whitespace-nowrap">e-commerce</span> agency,
               </>,
               <span key="g" className="ds-gradient-text italic">
-                growth partner.
+                your growth partner.
               </span>,
             ]}
           />
@@ -426,7 +426,8 @@ function ServicesRail() {
         <div className="flex w-[min(86vw,440px)] shrink-0 snap-start flex-col justify-center pr-6">
           <Kicker light>Six core services</Kicker>
           <h2 className={`${serif} mt-6 text-[clamp(3rem,6vw,5.4rem)] leading-[0.98] !text-white`}>
-            Build, grow <span className="italic text-pop-pink">&amp;</span> run.
+            <span className="mb-3 block text-[0.42em] leading-tight text-white/70">E-commerce services to</span>
+            build, grow <span className="italic text-pop-pink">&amp;</span> run.
           </h2>
           <p className="mt-6 max-w-sm text-white/65">
             Everything an online store needs to grow, from one UK-based team. Keep scrolling to see each service.
